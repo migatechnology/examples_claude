@@ -11,14 +11,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 <style>
-/* ── RESET ─────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:100vh;display:flex;flex-direction:column;overflow:hidden}
 
-/* ── HEADER ─────────────────────────────────────────── */
-.hdr{display:flex;align-items:center;gap:14px;padding:12px 24px;background:#0f0c09;border-bottom:1px solid #252018;flex-shrink:0;z-index:20}
+/* ── HEADER ── */
+.hdr{display:flex;align-items:center;gap:14px;padding:12px 24px;background:#0f0c09;border-bottom:1px solid #252018;flex-shrink:0}
 .hdr-brand{display:flex;align-items:baseline;gap:10px}
-.hdr-name{font-family:'Fraunces',serif;font-size:17px;font-weight:700;letter-spacing:-0.02em}
+.hdr-name{font-family:'Fraunces',serif;font-size:17px;font-weight:700;letter-spacing:-.02em}
 .hdr-red{color:#c9222a}
 .hdr-tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:#5a5450;letter-spacing:.1em}
 .hdr-acts{display:flex;gap:8px;margin-left:auto}
@@ -27,10 +26,10 @@ body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:10
 .btn-pri{background:#c9222a;color:#fff;border-color:#c9222a}
 .btn-pri:hover{background:#a81c22;border-color:#a81c22}
 
-/* ── LAYOUT ─────────────────────────────────────────── */
+/* ── LAYOUT ── */
 .layout{display:flex;flex:1;overflow:hidden}
 
-/* ── GRID ───────────────────────────────────────────── */
+/* ── GRID ── */
 .grid-area{flex:1;overflow-y:auto;padding:20px 24px;scrollbar-width:thin;scrollbar-color:#252018 transparent}
 .grp-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:#5a5450;letter-spacing:.13em;text-transform:uppercase;margin:22px 0 11px;padding-bottom:7px;border-bottom:1px solid #1e1a14;display:flex;align-items:center;gap:8px}
 .grp-lbl:first-child{margin-top:0}
@@ -43,28 +42,22 @@ body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:10
 .tl{font-family:'DM Sans',sans-serif;font-size:10px;color:#5a5450;margin-top:6px;text-align:center;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tn{font-family:'JetBrains Mono',monospace;font-size:9px;color:#302a22;margin-right:4px}
 
-/* ── PANEL ───────────────────────────────────────────── */
-.panel{width:370px;flex-shrink:0;background:#0f0c09;border-left:1px solid #1e1a14;display:flex;flex-direction:column;overflow-y:auto;transition:width .2s;scrollbar-width:thin;scrollbar-color:#1e1a14 transparent}
+/* ── PANEL ── */
+.panel{width:384px;flex-shrink:0;background:#0f0c09;border-left:1px solid #1e1a14;display:flex;flex-direction:column;overflow-y:auto;transition:width .2s;scrollbar-width:thin;scrollbar-color:#1e1a14 transparent}
 .panel.closed{width:0;overflow:hidden}
 .ph{padding:14px 18px 10px;border-bottom:1px solid #1e1a14;flex-shrink:0;display:flex;align-items:center;gap:10px}
 .ph-title{font-family:'Fraunces',serif;font-size:14px;font-weight:400;color:#f0ece4;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ph-close{background:none;border:none;color:#5a5450;cursor:pointer;font-size:17px;line-height:1;padding:4px;flex-shrink:0}
 .ph-close:hover{color:#f0ece4}
-
-/* preview */
 .pv-area{padding:18px;border-bottom:1px solid #1e1a14;flex-shrink:0}
 .pv-wrap{position:relative;width:100%;background:#0a0806;border-radius:3px;overflow:hidden}
 .pv-inner{position:absolute;top:0;left:0;transform-origin:top left}
-
-/* fields */
 .pf{padding:14px 18px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #1e1a14}
 .fg{display:flex;flex-direction:column;gap:5px}
 .fl{font-family:'JetBrains Mono',monospace;font-size:9px;color:#5a5450;letter-spacing:.1em;text-transform:uppercase}
 .fi,.fta{width:100%;background:#181410;border:1px solid #1e1a14;border-radius:2px;color:#f0ece4;font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 9px;resize:vertical;outline:none;transition:border-color .15s}
 .fi:focus,.fta:focus{border-color:#c9222a}
 .fta{min-height:58px;line-height:1.45}
-
-/* paletas */
 .pp{padding:14px 18px;border-bottom:1px solid #1e1a14}
 .pal-opts{display:flex;gap:8px;margin-top:9px}
 .pb{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:7px 10px;border-radius:3px;border:1px solid #1e1a14;flex:1;transition:border-color .15s}
@@ -72,19 +65,15 @@ body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:10
 .pb.active{border-color:#c9222a}
 .psw{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.08)}
 .pn{font-family:'JetBrains Mono',monospace;font-size:8px;color:#5a5450;letter-spacing:.05em}
-
-/* fotos */
 .pph{padding:14px 18px;border-bottom:1px solid #1e1a14}
 .ptg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
 .ptb{aspect-ratio:1;border-radius:2px;cursor:pointer;border:2px solid transparent;background-size:cover;background-position:center;background-color:#1e1a14;transition:border-color .15s}
 .ptb:hover{border-color:#3a3020}
 .ptb.active{border-color:#c9222a}
 .ptb-none{display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-size:9px;color:#3a3020;border:1px dashed #1e1a14;background:#181410 !important}
-
-/* acciones */
 .pac{padding:14px 18px}
 
-/* ── STATUS ─────────────────────────────────────────── */
+/* ── STATUS BAR ── */
 .sb{height:34px;background:#0a0806;border-top:1px solid #181410;display:flex;align-items:center;padding:0 24px;gap:20px;flex-shrink:0}
 .si{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#3a3020}
 .sv{color:#6a6058}
@@ -93,16 +82,16 @@ body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:10
 .ss.err{color:#c9222a}
 .ss.work{color:#c49a3a}
 
-/* ── PIEZA BASE ─────────────────────────────────────── */
+/* ── PIEZA BASE ── */
 .pc{position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
 
-/* ── PALETAS (CSS vars) ──────────────────────────────── */
+/* ── PALETAS via CSS custom properties ── */
 .pal-cream{--bg:#f4f1ea;--bg2:#e8e0d0;--ink:#0d0d0d;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.11);--ov:#f4f1ea}
 .pal-noir {--bg:#0d0d0d;--bg2:#1a1714;--ink:#f4f1ea;--inks:#9a9390;--acc:#c9222a;--div:rgba(255,255,255,.11);--ov:#0d0d0d}
 .pal-sand {--bg:#e0d5c0;--bg2:#cfc4a8;--ink:#1a1614;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.13);--ov:#e0d5c0}
 
-/* ── NOTA BANNER ────────────────────────────────────── */
-.nota{background:#1e1a10;border:1px solid #3a3010;border-radius:3px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#9a8a40;margin-bottom:18px;line-height:1.55}
+/* ── AVISO ── */
+.nota{background:#1e1a10;border:1px solid #3a3010;border-radius:3px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#9a8a40;margin-bottom:18px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -137,7 +126,7 @@ body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:10
       <div class="pal-opts">
         <div class="pb" data-pal="cream" onclick="setPalette('cream')">
           <div class="psw" style="background:linear-gradient(135deg,#f4f1ea,#c4bdb8)"></div>
-          <span class="pn">Cream</span>
+          <span class="pn">Crema</span>
         </div>
         <div class="pb" data-pal="noir" onclick="setPalette('noir')">
           <div class="psw" style="background:linear-gradient(135deg,#252018,#0d0d0d)"></div>
@@ -168,313 +157,499 @@ body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:10
 </div>
 
 <script>
-/* ═══════════════════════════════════════════════════════
-   FOTOS — placeholders SVG (reemplazar con base64 reales)
-   ═══════════════════════════════════════════════════════ */
-function mkSVG(w,h,c1,c2,c3,lbl){
-  const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="50%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><text x="${w/2}" y="${h/2-14}" font-family="Georgia,serif" font-size="20" fill="rgba(255,255,255,.28)" text-anchor="middle">${lbl}</text><text x="${w/2}" y="${h/2+14}" font-family="Georgia,serif" font-size="13" fill="rgba(255,255,255,.18)" text-anchor="middle">Sustituir por foto real</text></svg>`;
-  try{return'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(s)));}
-  catch(e){return'data:image/svg+xml,'+encodeURIComponent(s);}
+/* ═══════════════════════════════════════════════════════════════
+   FOTOS — placeholders SVG con gradientes evocadores
+   Sustituye cada entrada de PHOTOS por el data URI base64 real
+   de tu foto. Las fotos reales deben ir en window.PHOTOS = {...}
+   ═══════════════════════════════════════════════════════════════ */
+function mkSVG(w, h, stops, label) {
+  var uid = 'g' + Math.random().toString(36).slice(2,7);
+  var s = stops.map(function(c, i) {
+    return '<stop offset="' + Math.round(i / (stops.length - 1) * 100) + '%" stop-color="' + c + '"/>';
+  }).join('');
+  var cx = w / 2, cy = h / 2;
+  var lfs = Math.round(h * 0.021);
+  var sfs = Math.round(h * 0.014);
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">'
+    + '<defs><linearGradient id="' + uid + '" x1="0%" y1="0%" x2="100%" y2="100%">' + s + '</linearGradient></defs>'
+    + '<rect width="' + w + '" height="' + h + '" fill="url(#' + uid + ')"/>'
+    + '<rect x="' + (w * .07) + '" y="' + (h * .07) + '" width="' + (w * .86) + '" height="' + (h * .86) + '" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>'
+    + '<text x="' + cx + '" y="' + (cy - 18) + '" font-family="Georgia,serif" font-size="' + lfs + '" fill="rgba(255,255,255,.25)" text-anchor="middle" font-style="italic">' + label + '</text>'
+    + '<text x="' + cx + '" y="' + (cy + 16) + '" font-family="monospace" font-size="' + sfs + '" fill="rgba(255,255,255,.14)" text-anchor="middle">foto placeholder</text>'
+    + '</svg>';
+  try { return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg))); }
+  catch(e) { return 'data:image/svg+xml,' + encodeURIComponent(svg); }
 }
 
 window.PHOTOS = {
-  'foto-1' : mkSVG(1080,1080,'#c4a882','#8b6240','#4a3020','Ambiente · Barra'),
-  'foto-2' : mkSVG(1080,1080,'#d4b890','#9b7248','#5c3a18','Bao · Plato'),
-  'foto-3' : mkSVG(1080,1080,'#6a3a2a','#3d1e12','#1a0a06','Tataki · Carne'),
-  'foto-4' : mkSVG(1080,1080,'#c9a84c','#8b6820','#4a3808','Gyoza · Plato'),
-  'foto-5' : mkSVG(1080,1080,'#8b4a2a','#5c2a10','#2a1008','Magret · Bao'),
-  'foto-6' : mkSVG(1080,1080,'#d4a85a','#9b7030','#5a3c10','Gyoza · Alt'),
-  'foto-7' : mkSVG(1080,1920,'#c8a87a','#8b6840','#4a3018','Bao · Vertical'),
-  'foto-8' : mkSVG(1080,1920,'#7a3230','#4a1a18','#1e0808','Tataki · Vertical'),
-  'foto-9' : mkSVG(1080,1080,'#a09488','#6b5c52','#3a2e28','Ambiente · Spare'),
-  'foto-10': mkSVG(1080,1080,'#9a8870','#6b5c48','#3a2e1e','Plato · General'),
+  /* Ambiente · barra del restaurante */
+  'foto-1':  mkSVG(1080,1080, ['#c4a882','#8a6840','#4a2c14','#1e100a'], 'Ambiente · Barra'),
+  /* Bao — pato confitado, hoisin */
+  'foto-2':  mkSVG(1080,1080, ['#d4b878','#9a7840','#5c3c14','#241808'], 'Bao · Pato'),
+  /* Tataki de ternera */
+  'foto-3':  mkSVG(1080,1080, ['#8a2820','#521410','#2c0a08','#100404'], 'Tataki · Ternera'),
+  /* Gyoza de gambas */
+  'foto-4':  mkSVG(1080,1080, ['#c89848','#8a6c28','#4a3c10','#1c1606'], 'Gyoza · Gambas'),
+  /* Magret bao */
+  'foto-5':  mkSVG(1080,1080, ['#9c3c2a','#6a2018','#38100c','#180806'], 'Magret · Bao'),
+  /* Gyoza de ternera */
+  'foto-6':  mkSVG(1080,1080, ['#c89660','#8a6838','#4a3818','#1e1508'], 'Gyoza · Ternera'),
+  /* Bao (uso en story vertical) */
+  'foto-7':  mkSVG(1080,1920, ['#cca468','#8a7038','#483810','#1e1408'], 'Bao · Story'),
+  /* Tataki (uso en story vertical) */
+  'foto-8':  mkSVG(1080,1920, ['#8a2a1a','#521610','#2c0c08','#100404'], 'Tataki · Story'),
+  /* Espacio / ambiente general */
+  'foto-9':  mkSVG(1080,1080, ['#a09080','#6c5c50','#3a2c28','#181412'], 'Espacio · Interior'),
+  /* Plato general de fusión */
+  'foto-10': mkSVG(1080,1080, ['#a88e68','#786050','#40342a','#1a1410'], 'Fusión · Plato'),
 };
 
-/* ═══════════════════════════════════════════════════════
-   PALETA VARS (para html2canvas — se aplican inline)
-   ═══════════════════════════════════════════════════════ */
-const PAL = {
-  cream:'--bg:#f4f1ea;--bg2:#e8e0d0;--ink:#0d0d0d;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.11);--ov:#f4f1ea',
-  noir :'--bg:#0d0d0d;--bg2:#1a1714;--ink:#f4f1ea;--inks:#9a9390;--acc:#c9222a;--div:rgba(255,255,255,.11);--ov:#0d0d0d',
-  sand :'--bg:#e0d5c0;--bg2:#cfc4a8;--ink:#1a1614;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.13);--ov:#e0d5c0',
+/* ═══════════════════════════════════════════════════════════════
+   PALETAS — cadena de CSS custom properties para inline style
+   ═══════════════════════════════════════════════════════════════ */
+var PAL = {
+  cream: '--bg:#f4f1ea;--bg2:#e8e0d0;--ink:#0d0d0d;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.11);--ov:#f4f1ea',
+  noir:  '--bg:#0d0d0d;--bg2:#1a1714;--ink:#f4f1ea;--inks:#9a9390;--acc:#c9222a;--div:rgba(255,255,255,.11);--ov:#0d0d0d',
+  sand:  '--bg:#e0d5c0;--bg2:#cfc4a8;--ink:#1a1614;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.13);--ov:#e0d5c0',
 };
 
-/* ═══════════════════════════════════════════════════════
-   GRUPOS
-   ═══════════════════════════════════════════════════════ */
-const GROUPS = {
-  'c-principal' :{ label:'Carrusel Principal',  folder:'1_carrusel-principal'  },
-  'p-individual':{ label:'Posts Individuales',  folder:'2_posts-individuales'  },
-  'c-secundario':{ label:'Carrusel Secundario', folder:'3_carrusel-secundario' },
-  'stories'     :{ label:'Stories',             folder:'4_stories'             },
+/* ═══════════════════════════════════════════════════════════════
+   ESTRUCTURA — GRUPOS + 17 PIEZAS
+   Hilo editorial: "El encuentro" — semana que cuenta quiénes
+   somos y por qué Japón y el Mediterráneo conviven en Escaldes.
+   ═══════════════════════════════════════════════════════════════ */
+var GROUPS = {
+  'c-principal' : { label:'Carrusel Principal',  folder:'1_carrusel-principal'  },
+  'p-individual': { label:'Posts Individuales',  folder:'2_posts-individuales'  },
+  'c-secundario': { label:'Carrusel Secundario', folder:'3_carrusel-secundario' },
+  'stories'     : { label:'Stories',             folder:'4_stories'             },
 };
-const GROUP_ORDER = ['c-principal','p-individual','c-secundario','stories'];
+var GROUP_ORDER = ['c-principal','p-individual','c-secundario','stories'];
 
-/* ═══════════════════════════════════════════════════════
-   PIEZAS
-   ═══════════════════════════════════════════════════════ */
-const PIECES = [
-  /* ── CARRUSEL PRINCIPAL ── */
+var PIECES = [
+
+  /* ── CARRUSEL PRINCIPAL — "El encuentro" (5 slides) ─────────
+     Narrative: presentamos el concepto, el plato emblema (bao),
+     la técnica (tataki) y cerramos con CTA de reserva.         */
   { id:'c1s1', num:1,  grp:'c-principal',  fn:'01_cover-editorial',
-    w:1080, h:1080, tpl:'design-cover',    pal:'cream', photo:null,
-    fields:{ headline:'911.', subline:'Fusión japonesa · mediterránea', caption:'Escaldes-Engordany · Andorra', cta:'' } },
+    w:1080, h:1080, tpl:'design-cover', pal:'cream', photo:null,
+    fields:{ headline:'911.', subline:'Fusión japonesa · mediterránea',
+             caption:'Escaldes-Engordany · Andorra', cta:'' } },
 
-  { id:'c1s2', num:2,  grp:'c-principal',  fn:'02_barra-dos-oceanos',
-    w:1080, h:1080, tpl:'photo-overlay',   pal:'noir',  photo:'foto-1',
-    fields:{ headline:'Una barra,\ndos océanos.', subline:'Tokio y el Mediterráneo,\ncompartiendo plato.', caption:'', cta:'' } },
+  { id:'c1s2', num:2,  grp:'c-principal',  fn:'02_dos-oceanos',
+    w:1080, h:1080, tpl:'photo-overlay', pal:'noir', photo:'foto-1',
+    fields:{ headline:'Una barra,\ndos océanos.', subline:'Tokio y el Mediterráneo,\ncompartiendo plato.',
+             caption:'', cta:'' } },
 
   { id:'c1s3', num:3,  grp:'c-principal',  fn:'03_el-bao',
-    w:1080, h:1080, tpl:'photo-marco',     pal:'cream', photo:'foto-2',
-    fields:{ headline:'El bao.', subline:'No es un plato.\nEs un gesto.', caption:'Bao · 911 Restaurant', cta:'' } },
+    w:1080, h:1080, tpl:'photo-marco', pal:'cream', photo:'foto-2',
+    fields:{ headline:'El bao.', subline:'No es un plato.\nEs un gesto.',
+             caption:'Bao · carta 911 Restaurant', cta:'' } },
 
   { id:'c1s4', num:4,  grp:'c-principal',  fn:'04_tataki',
-    w:1080, h:1080, tpl:'photo-partida',   pal:'cream', photo:'foto-3',
-    fields:{ headline:'El tataki.', subline:'La carne\ntiene memoria.', caption:'Tataki de ternera · yakiniku chimichurri', cta:'' } },
+    w:1080, h:1080, tpl:'photo-partida', pal:'cream', photo:'foto-3',
+    fields:{ headline:'El tataki.', subline:'La carne\ntiene memoria.',
+             caption:'Tataki de ternera · yakiniku · chimichurri', cta:'' } },
 
   { id:'c1s5', num:5,  grp:'c-principal',  fn:'05_cierre-reserva',
-    w:1080, h:1080, tpl:'design-cta',      pal:'cream', photo:null,
-    fields:{ headline:'Reserva\ntu mesa.', subline:'Mar. a sáb. · 13:00–15:30 · 20:00–22:30', caption:'Escaldes-Engordany, Andorra', cta:'911restaurant.es' } },
+    w:1080, h:1080, tpl:'design-cta', pal:'cream', photo:null,
+    fields:{ headline:'Reserva\ntu mesa.', subline:'Mar. a sáb. · 13:00–15:30 · 20:00–22:30',
+             caption:'Escaldes-Engordany · Andorra', cta:'911restaurant.es' } },
 
-  /* ── POSTS INDIVIDUALES ── */
-  { id:'p1',   num:6,  grp:'p-individual', fn:'06_gyozas',
-    w:1080, h:1080, tpl:'photo-marco',     pal:'cream', photo:'foto-4',
-    fields:{ headline:'Las gyozas.', subline:'Tres piezas.\nUna decisión imposible.', caption:'Gyoza de gambas · Gyoza de ternera', cta:'' } },
+  /* ── POSTS INDIVIDUALES (3 posts) ───────────────────────────
+     Tres ángulos distintos: plato-icono, lugar, crop cerrado.  */
+  { id:'p1', num:6, grp:'p-individual', fn:'06_gyozas',
+    w:1080, h:1080, tpl:'photo-marco', pal:'cream', photo:'foto-4',
+    fields:{ headline:'Las gyozas.', subline:'Tres piezas.\nUna decisión imposible.',
+             caption:'Gyoza de gambas · Gyoza de ternera', cta:'' } },
 
-  { id:'p2',   num:7,  grp:'p-individual', fn:'07_escaldes-editorial',
-    w:1080, h:1080, tpl:'design-editorial',pal:'sand',  photo:null,
-    fields:{ headline:'Donde el Japón\nencuentra el\nMediterráneo.', subline:'Cada noche, en Escaldes.', caption:'', cta:'' } },
+  { id:'p2', num:7, grp:'p-individual', fn:'07_el-lugar',
+    w:1080, h:1080, tpl:'photo-overlay', pal:'noir', photo:'foto-9',
+    fields:{ headline:'Donde el Japón\nencuentra el\nMediterráneo.', subline:'Cada noche, en Escaldes.',
+             caption:'', cta:'' } },
 
-  { id:'p3',   num:8,  grp:'p-individual', fn:'08_magret-bao',
-    w:1080, h:1080, tpl:'photo-crop',      pal:'cream', photo:'foto-5',
-    fields:{ headline:'Magret,\nhoisin,\nwok.', subline:'Tres palabras.', caption:'Bao de magret · mayonesa japonesa · hoisin', cta:'' } },
+  { id:'p3', num:8, grp:'p-individual', fn:'08_magret-bao',
+    w:1080, h:1080, tpl:'photo-crop', pal:'cream', photo:'foto-5',
+    fields:{ headline:'Magret,\nhoisin,\nwok.', subline:'Tres palabras.',
+             caption:'Bao de magret · mayonesa japonesa · hoisin', cta:'911restaurant.es' } },
 
-  /* ── CARRUSEL SECUNDARIO ── */
-  { id:'c2s1', num:9,  grp:'c-secundario', fn:'09_carta-cover',
-    w:1080, h:1080, tpl:'design-editorial',pal:'noir',  photo:null,
-    fields:{ headline:'La carta.', subline:'¿Por dónde\nempezar?', caption:'Carrusel · Carta 911', cta:'' } },
+  /* ── CARRUSEL SECUNDARIO — "La carta" (4 slides) ─────────────
+     Recorrido por la carta: intro, gyozas, pulpo, cierre horario. */
+  { id:'c2s1', num:9,  grp:'c-secundario', fn:'09_carta-intro',
+    w:1080, h:1080, tpl:'design-editorial', pal:'noir', photo:null,
+    fields:{ headline:'La carta.\n¿Por dónde\nempezar?', subline:'Cinco platos que definen\nquiénes somos.',
+             caption:'', cta:'' } },
 
   { id:'c2s2', num:10, grp:'c-secundario', fn:'10_gyozas-carta',
-    w:1080, h:1080, tpl:'photo-overlay',   pal:'noir',  photo:'foto-6',
-    fields:{ headline:'Empieza\npor el pliegue.', subline:'Gyozas de gambas con tartar,\nde ternera con pimiento dulce.', caption:'', cta:'' } },
+    w:1080, h:1080, tpl:'photo-overlay', pal:'noir', photo:'foto-6',
+    fields:{ headline:'Empieza\npor el pliegue.', subline:'Gyoza de gambas con tartar de tomate,\nde ternera con pimiento asado.',
+             caption:'', cta:'' } },
 
-  { id:'c2s3', num:11, grp:'c-secundario', fn:'11_pulpo-editorial',
-    w:1080, h:1080, tpl:'design-editorial',pal:'cream', photo:null,
-    fields:{ headline:'Pulpo.\nTeriyaki.', subline:'El mar que\nse reinventa.', caption:'Dumpling de pulpo · carta 911', cta:'' } },
+  { id:'c2s3', num:11, grp:'c-secundario', fn:'11_pulpo-teriyaki',
+    w:1080, h:1080, tpl:'photo-partida', pal:'cream', photo:'foto-10',
+    fields:{ headline:'Pulpo.\nTeriyaki.', subline:'El mar que\nse reinventa.',
+             caption:'Dumpling de pulpo · glaseado teriyaki', cta:'' } },
 
-  { id:'c2s4', num:12, grp:'c-secundario', fn:'12_cierre-carta',
-    w:1080, h:1080, tpl:'design-cta',      pal:'sand',  photo:null,
-    fields:{ headline:'Martes\na sábado.', subline:'13:00–15:30 · 20:00–22:30', caption:'Escaldes-Engordany, Andorra', cta:'@911restaurant' } },
+  { id:'c2s4', num:12, grp:'c-secundario', fn:'12_cierre-horario',
+    w:1080, h:1080, tpl:'design-cta', pal:'sand', photo:null,
+    fields:{ headline:'Martes\na sábado.', subline:'13:00–15:30 · 20:00–22:30',
+             caption:'Escaldes-Engordany · Andorra', cta:'@911restaurant' } },
 
-  /* ── STORIES ── */
-  { id:'st1',  num:13, grp:'stories',      fn:'13_story-hoy',
-    w:1080, h:1920, tpl:'story-design',    pal:'cream', photo:null,
-    fields:{ headline:'Hoy\ncomemos.', subline:'Fusión japonesa · mediterránea\nEscaldes-Engordany', caption:'Martes a sábado · mediodía y noche', cta:'' } },
+  /* ── STORIES VERTICALES (5 stories 1080×1920) ────────────────
+     Ritmo urgente: hoy / plato / concepto / detalle / reserva.  */
+  { id:'st1', num:13, grp:'stories', fn:'13_story-hoy',
+    w:1080, h:1920, tpl:'story-design', pal:'cream', photo:null,
+    fields:{ headline:'Hoy\ncomemos.', subline:'Fusión japonesa · mediterránea\nEscaldes-Engordany',
+             caption:'Martes a sábado · mediodía y noche', cta:'' } },
 
-  { id:'st2',  num:14, grp:'stories',      fn:'14_story-bao',
-    w:1080, h:1920, tpl:'story-overlay',   pal:'noir',  photo:'foto-7',
-    fields:{ headline:'El bao\nde hoy.', subline:'Pato pekín · pepino · hoisin.', caption:'', cta:'' } },
+  { id:'st2', num:14, grp:'stories', fn:'14_story-bao',
+    w:1080, h:1920, tpl:'story-overlay', pal:'noir', photo:'foto-7',
+    fields:{ headline:'El bao\nde hoy.', subline:'Pato confitado · pepino · hoisin.',
+             caption:'', cta:'' } },
 
-  { id:'st3',  num:15, grp:'stories',      fn:'15_story-emergencia',
-    w:1080, h:1920, tpl:'story-design',    pal:'noir',  photo:null,
-    fields:{ headline:'El número\nde emergencia\nde tu paladar.', subline:'', caption:'Reserva en 911restaurant.es', cta:'' } },
+  { id:'st3', num:15, grp:'stories', fn:'15_story-emergencia',
+    w:1080, h:1920, tpl:'story-design', pal:'noir', photo:null,
+    fields:{ headline:'El número\nde emergencia\nde tu paladar.', subline:'',
+             caption:'Reserva en 911restaurant.es', cta:'' } },
 
-  { id:'st4',  num:16, grp:'stories',      fn:'16_story-tataki',
-    w:1080, h:1920, tpl:'story-partida',   pal:'cream', photo:'foto-8',
-    fields:{ headline:'Tataki.', subline:'Ternera · yakiniku · chimichurri.\nJapón con alma mediterránea.', caption:'Carta 911 · Escaldes', cta:'' } },
+  { id:'st4', num:16, grp:'stories', fn:'16_story-tataki',
+    w:1080, h:1920, tpl:'story-partida', pal:'cream', photo:'foto-8',
+    fields:{ headline:'Tataki.', subline:'Ternera · yakiniku · chimichurri.\nJapón con alma mediterránea.',
+             caption:'Carta 911 · Escaldes', cta:'' } },
 
-  { id:'st5',  num:17, grp:'stories',      fn:'17_story-cta',
-    w:1080, h:1920, tpl:'story-cta',       pal:'cream', photo:null,
-    fields:{ headline:'Reserva\ntu mesa.', subline:'Martes a sábado\n13:00–15:30 · 20:00–22:30', caption:'Escaldes-Engordany · Andorra', cta:'911restaurant.es' } },
+  { id:'st5', num:17, grp:'stories', fn:'17_story-reserva',
+    w:1080, h:1920, tpl:'story-cta', pal:'cream', photo:null,
+    fields:{ headline:'Reserva\ntu mesa.', subline:'Martes a sábado\n13:00–15:30 · 20:00–22:30',
+             caption:'Escaldes-Engordany · Andorra', cta:'911restaurant.es' } },
 ];
 
-/* ═══════════════════════════════════════════════════════
-   ESTADO
-   ═══════════════════════════════════════════════════════ */
-const STATE = {};
-function gs(id){
-  if(!STATE[id]){
-    const p=PIECES.find(x=>x.id===id);
-    STATE[id]={fields:{...p.fields},pal:p.pal,photo:p.photo};
+/* ═══════════════════════════════════════════════════════════════
+   ESTADO por pieza (se inicializa al primer acceso)
+   ═══════════════════════════════════════════════════════════════ */
+var STATE = {};
+function gs(id) {
+  if (!STATE[id]) {
+    var p = PIECES.find(function(x){ return x.id === id; });
+    STATE[id] = { fields: Object.assign({}, p.fields), pal: p.pal, photo: p.photo };
   }
   return STATE[id];
 }
 
-/* ═══════════════════════════════════════════════════════
-   TEMPLATES
-   ═══════════════════════════════════════════════════════ */
-function nl(s){ return (s||'').split('\n').map(l=>`<span style="display:block">${l}</span>`).join(''); }
-function nls(s){ return (s||'').split('\n').join('<br>'); }
+/* ═══════════════════════════════════════════════════════════════
+   HELPERS tipográficos
+   ═══════════════════════════════════════════════════════════════ */
+/* Convierte saltos de línea en spans de bloque */
+function nl(s) {
+  return (s||'').split('\n').map(function(l){
+    return '<span style="display:block">' + l + '</span>';
+  }).join('');
+}
+/* Saltos de línea como <br> */
+function nls(s) { return (s||'').split('\n').join('<br>'); }
 
-function tDesignCover(p){
-  const f=p.fields;
-  return `
-<div style="position:absolute;inset:0;background:var(--bg)"></div>
-<div style="position:absolute;left:64px;top:64px;right:64px;bottom:64px;display:flex;flex-direction:column;justify-content:center">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.16em;text-transform:uppercase;margin-bottom:52px">911 Restaurant</div>
-  <div style="font-family:'Fraunces',serif;font-size:190px;font-weight:900;line-height:.82;letter-spacing:-.04em;color:var(--ink)">
-    <span>911</span><span style="color:var(--acc)">.</span>
-  </div>
-  <div style="margin-top:44px;width:44px;height:2px;background:var(--acc)"></div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:16px;color:var(--inks);margin-top:22px;letter-spacing:.07em;font-weight:300">${f.subline||''}</div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--inks);margin-top:8px;opacity:.6">${f.caption||''}</div>
-</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
+/* Tamaño de titular adaptativo — reduce si hay muchas líneas o chars largos */
+function hdSz(text, base, min) {
+  var lines = (text||'').split('\n');
+  var mxLen = Math.max.apply(null, lines.map(function(l){ return l.length; }));
+  var sz = base - Math.max(0, lines.length - 1) * 9 - Math.max(0, mxLen - 9) * 2;
+  return Math.max(min, Math.round(sz));
 }
 
-function tDesignEditorial(p){
-  const f=p.fields;
-  const lines=(f.headline||'').split('\n');
-  const fs=lines.length>2?74:90;
-  return `
-<div style="position:absolute;inset:0;background:linear-gradient(148deg,var(--bg) 0%,var(--bg2) 100%)"></div>
-<div style="position:absolute;left:72px;top:72px;right:72px;bottom:72px;display:flex;flex-direction:column;justify-content:flex-end">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--inks);letter-spacing:.15em;text-transform:uppercase;margin-bottom:36px;opacity:.7">911 Restaurant · Andorra</div>
-  <div style="font-family:'Fraunces',serif;font-size:${fs}px;font-weight:700;line-height:.93;color:var(--ink);letter-spacing:-.025em">${nl(f.headline)}</div>
-  <div style="height:1px;background:var(--div);margin:28px 0 18px"></div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:15px;color:var(--inks);font-weight:300;font-style:italic;line-height:1.5">${nls(f.subline)}</div>
-  ${f.caption?`<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);margin-top:12px;letter-spacing:.08em">${f.caption}</div>`:''}
-</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
+/* Firma @911restaurant — opacidad y color ajustables */
+function handle(color, opacity) {
+  color = color || 'var(--inks)';
+  opacity = opacity != null ? opacity : .48;
+  return '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;'
+    + 'color:' + color + ';position:absolute;bottom:58px;right:58px;'
+    + 'letter-spacing:.05em;opacity:' + opacity + '">@911restaurant</div>';
 }
 
-function tDesignCta(p){
-  const f=p.fields;
-  return `
-<div style="position:absolute;inset:0;background:linear-gradient(162deg,var(--bg) 0%,var(--bg2) 100%)"></div>
-<div style="position:absolute;left:72px;top:72px;right:72px;bottom:72px;display:flex;flex-direction:column">
-  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--inks);letter-spacing:.16em;text-transform:uppercase;margin-bottom:38px">Reserva · 911 Restaurant</div>
-    <div style="font-family:'Fraunces',serif;font-size:100px;font-weight:900;line-height:.87;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
-    <div style="margin-top:36px;width:38px;height:2px;background:var(--acc)"></div>
-  </div>
-  <div style="border-top:1px solid var(--div);padding-top:26px">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink);letter-spacing:.05em">${nls(f.subline)}</div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--inks);margin-top:8px">${f.caption||''}</div>
-    ${f.cta?`<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc);margin-top:12px;letter-spacing:.04em">${f.cta}</div>`:''}
-  </div>
-</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
+/* ═══════════════════════════════════════════════════════════════
+   TEMPLATES — 11 tratamientos visuales distintos
+   Cada función recibe el objeto piece con el estado actual
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. DESIGN-COVER — Portada editorial estilo numerario ── */
+function tDesignCover(p) {
+  var f = p.fields;
+  return ''
+    /* Fondo sólido */
+    + '<div style="position:absolute;inset:0;background:var(--bg)"></div>'
+    /* Marco interior sutil */
+    + '<div style="position:absolute;inset:42px;border:1px solid var(--div)"></div>'
+    /* Eyebrow top-left */
+    + '<div style="position:absolute;left:70px;top:68px;font-family:\'JetBrains Mono\',monospace;'
+    +   'font-size:9px;color:var(--inks);letter-spacing:.22em;text-transform:uppercase;opacity:.65">'
+    +   '911 Restaurant · Andorra</div>'
+    /* Bloque central con flex */
+    + '<div style="position:absolute;inset:0;display:flex;align-items:center">'
+    +   '<div style="padding:0 62px;width:100%">'
+    /* Número masivo con punto rojo */
+    +     '<div style="font-family:\'Fraunces\',serif;font-size:224px;font-weight:900;'
+    +       'line-height:.82;letter-spacing:-.05em;color:var(--ink)">'
+    +       '911<span style="color:var(--acc)">.</span></div>'
+    /* Línea roja acento */
+    +     '<div style="width:44px;height:2px;background:var(--acc);margin-top:50px"></div>'
+    /* Claim */
+    +     '<div style="font-family:\'DM Sans\',sans-serif;font-size:16px;color:var(--inks);'
+    +       'margin-top:24px;letter-spacing:.09em;font-weight:300">' + (f.subline||'') + '</div>'
+    /* Localización */
+    +     '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;color:var(--inks);'
+    +       'margin-top:10px;opacity:.5;letter-spacing:.07em">' + (f.caption||'') + '</div>'
+    +   '</div>'
+    + '</div>'
+    + handle();
 }
 
-function tPhotoOverlay(p){
-  const f=p.fields;
-  const lines=(f.headline||'').split('\n');
-  const fs=lines.length>1?70:84;
-  return `
-<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#3a2a1a"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.42) 44%,rgba(0,0,0,.04) 80%)"></div>
-<div style="position:absolute;left:60px;right:60px;bottom:100px">
-  <div style="font-family:'Fraunces',serif;font-size:${fs}px;font-weight:700;line-height:.92;color:#f4f1ea;letter-spacing:-.025em">${nl(f.headline)}</div>
-  ${f.subline?`<div style="font-family:'DM Sans',sans-serif;font-size:15px;color:rgba(244,241,234,.7);margin-top:18px;font-weight:300;line-height:1.52">${nls(f.subline)}</div>`:''}
-</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(244,241,234,.48);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
+/* ── 2. DESIGN-EDITORIAL — Texto dominante, composición asimétrica ── */
+function tDesignEditorial(p) {
+  var f = p.fields;
+  var fs = hdSz(f.headline, 92, 58);
+  return ''
+    + '<div style="position:absolute;inset:0;background:linear-gradient(148deg,var(--bg) 0%,var(--bg2) 100%)"></div>'
+    /* Barra vertical de acento izquierda */
+    + '<div style="position:absolute;left:42px;top:42px;width:2px;height:62px;background:var(--acc)"></div>'
+    /* Eyebrow */
+    + '<div style="position:absolute;left:70px;top:64px;font-family:\'JetBrains Mono\',monospace;'
+    +   'font-size:9px;color:var(--inks);letter-spacing:.22em;text-transform:uppercase;opacity:.6">'
+    +   '911 Restaurant · Andorra</div>'
+    /* Bloque de texto anclado al fondo-izquierdo */
+    + '<div style="position:absolute;left:70px;right:70px;bottom:80px">'
+    +   '<div style="font-family:\'Fraunces\',serif;font-size:' + fs + 'px;font-weight:700;'
+    +     'line-height:.91;color:var(--ink);letter-spacing:-.025em">' + nl(f.headline) + '</div>'
+    +   '<div style="width:36px;height:2px;background:var(--acc);margin:28px 0 20px"></div>'
+    +   '<div style="font-family:\'DM Sans\',sans-serif;font-size:16px;color:var(--inks);'
+    +     'font-weight:300;font-style:italic;line-height:1.52">' + nls(f.subline) + '</div>'
+    +   (f.caption ? '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;'
+    +     'color:var(--acc);margin-top:14px;letter-spacing:.08em">' + f.caption + '</div>' : '')
+    + '</div>'
+    + handle();
 }
 
-function tPhotoMarco(p){
-  const f=p.fields;
-  return `
-<div style="position:absolute;inset:0;background:var(--bg)"></div>
-<div style="position:absolute;left:56px;right:56px;top:76px;height:2px;background:var(--acc)"></div>
-<div data-pe="1" style="position:absolute;left:56px;right:56px;top:88px;height:608px;background-size:cover;background-position:center;background-color:#c4a882"></div>
-<div style="position:absolute;left:56px;right:56px;top:720px;bottom:56px;display:flex;flex-direction:column;padding-top:18px">
-  <div style="font-family:'Fraunces',serif;font-style:italic;font-size:38px;font-weight:400;color:var(--ink);line-height:1.1;letter-spacing:-.01em">${nl(f.headline)}</div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:14px;color:var(--inks);margin-top:12px;line-height:1.5;font-weight:300">${nls(f.subline)}</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);margin-top:10px;letter-spacing:.06em">${f.caption||''}</div>
-</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
+/* ── 3. DESIGN-CTA — Llamada a reserva, watermark numérico ── */
+function tDesignCta(p) {
+  var f = p.fields;
+  var fs = hdSz(f.headline, 118, 70);
+  return ''
+    + '<div style="position:absolute;inset:0;background:linear-gradient(162deg,var(--bg) 0%,var(--bg2) 100%)"></div>'
+    /* Watermark 911 en fondo */
+    + '<div style="position:absolute;right:-48px;top:260px;font-family:\'Fraunces\',serif;'
+    +   'font-size:340px;font-weight:900;color:var(--ink);opacity:.04;line-height:1;'
+    +   'letter-spacing:-.05em;user-select:none;pointer-events:none">911</div>'
+    /* Contenido central */
+    + '<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 72px">'
+    +   '<div style="font-family:\'JetBrains Mono\',monospace;font-size:9px;color:var(--inks);'
+    +     'letter-spacing:.22em;text-transform:uppercase;margin-bottom:42px;opacity:.65">Reserva · 911 Restaurant</div>'
+    +   '<div style="font-family:\'Fraunces\',serif;font-size:' + fs + 'px;font-weight:900;'
+    +     'line-height:.87;color:var(--ink);letter-spacing:-.035em">' + nl(f.headline) + '</div>'
+    +   '<div style="width:42px;height:2px;background:var(--acc);margin:40px 0 28px"></div>'
+    +   '<div style="font-family:\'JetBrains Mono\',monospace;font-size:14px;color:var(--ink);'
+    +     'letter-spacing:.06em;line-height:1.85">' + nls(f.subline) + '</div>'
+    +   '<div style="font-family:\'DM Sans\',sans-serif;font-size:14px;color:var(--inks);margin-top:10px">' + (f.caption||'') + '</div>'
+    +   (f.cta ? '<div style="font-family:\'JetBrains Mono\',monospace;font-size:13px;'
+    +     'color:var(--acc);margin-top:16px;letter-spacing:.05em">' + f.cta + '</div>' : '')
+    + '</div>'
+    + handle();
 }
 
-function tPhotoPartida(p){
-  const f=p.fields;
-  return `
-<div style="position:absolute;inset:0;background:var(--bg)"></div>
-<div data-pe="1" style="position:absolute;right:0;top:0;bottom:0;width:624px;background-size:cover;background-position:center;background-color:#8b6240"></div>
-<div style="position:absolute;right:0;top:0;bottom:0;width:624px;background:linear-gradient(to right,var(--ov) 0%,transparent 38%)"></div>
-<div style="position:absolute;left:64px;top:64px;width:420px;bottom:64px;display:flex;flex-direction:column;justify-content:center">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--inks);letter-spacing:.14em;text-transform:uppercase;margin-bottom:28px">911 Restaurant</div>
-  <div style="font-family:'Fraunces',serif;font-size:76px;font-weight:700;line-height:.9;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
-  <div style="width:34px;height:2px;background:var(--acc);margin:24px 0"></div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:14px;color:var(--inks);line-height:1.55;font-weight:300;font-style:italic">${nls(f.subline)}</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);margin-top:20px;letter-spacing:.06em;opacity:.7">${f.caption||''}</div>
-</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
+/* ── 4. PHOTO-OVERLAY — Foto a sangre, gradiente desde abajo ── */
+function tPhotoOverlay(p) {
+  var f = p.fields;
+  var fs = hdSz(f.headline, 82, 52);
+  return ''
+    /* Foto a sangre */
+    + '<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#3a2a1a"></div>'
+    /* Gradiente oscuro desde abajo */
+    + '<div style="position:absolute;inset:0;background:linear-gradient(to top,'
+    +   'rgba(0,0,0,.96) 0%,rgba(0,0,0,.55) 36%,rgba(0,0,0,.06) 72%)"></div>'
+    /* Texto en zona inferior */
+    + '<div style="position:absolute;left:64px;right:64px;bottom:112px">'
+    +   '<div style="font-family:\'Fraunces\',serif;font-size:' + fs + 'px;font-weight:700;'
+    +     'line-height:.89;color:#f4f1ea;letter-spacing:-.025em">' + nl(f.headline) + '</div>'
+    +   '<div style="width:34px;height:2px;background:#c9222a;margin:20px 0 16px"></div>'
+    +   (f.subline ? '<div style="font-family:\'DM Sans\',sans-serif;font-size:15px;'
+    +     'color:rgba(244,241,234,.66);font-weight:300;line-height:1.58">' + nls(f.subline) + '</div>' : '')
+    + '</div>'
+    + handle('rgba(244,241,234,.38)');
 }
 
-function tPhotoCrop(p){
-  const f=p.fields;
-  return `
-<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#5c3a18"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.22) 0%,transparent 36%,transparent 52%,rgba(0,0,0,.72) 100%)"></div>
-<div style="position:absolute;left:56px;bottom:90px;right:180px">
-  <div style="font-family:'Fraunces',serif;font-size:64px;font-weight:700;line-height:.91;color:#f4f1ea;letter-spacing:-.02em">${nl(f.headline)}</div>
-  <div style="height:2px;width:30px;background:var(--acc);margin:16px 0"></div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:14px;color:rgba(244,241,234,.7);line-height:1.5">${nls(f.subline)}</div>
-</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(244,241,234,.4);position:absolute;bottom:90px;right:44px;text-align:right">${f.caption||''}</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(244,241,234,.48);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
+/* ── 5. PHOTO-MARCO — Estilo Kinfolk: fondo amplio, foto centrada, caption debajo ── */
+function tPhotoMarco(p) {
+  var f = p.fields;
+  return ''
+    + '<div style="position:absolute;inset:0;background:var(--bg)"></div>'
+    /* Línea roja arriba — acento editorial */
+    + '<div style="position:absolute;left:54px;top:58px;width:44px;height:2px;background:var(--acc)"></div>'
+    /* Foto */
+    + '<div data-pe="1" style="position:absolute;left:54px;right:54px;top:76px;height:628px;'
+    +   'background-size:cover;background-position:center;background-color:#c4a882"></div>'
+    /* Área de texto */
+    + '<div style="position:absolute;left:54px;right:54px;top:722px;bottom:54px">'
+    +   '<div style="font-family:\'Fraunces\',serif;font-style:italic;font-size:37px;font-weight:400;'
+    +     'color:var(--ink);line-height:1.1;letter-spacing:-.01em">' + nl(f.headline) + '</div>'
+    +   '<div style="font-family:\'DM Sans\',sans-serif;font-size:13px;color:var(--inks);'
+    +     'margin-top:10px;line-height:1.68;font-weight:300">' + nls(f.subline) + '</div>'
+    +   '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--acc);'
+    +     'margin-top:10px;letter-spacing:.09em">' + (f.caption||'') + '</div>'
+    + '</div>'
+    + handle();
 }
 
-function tStoryDesign(p){
-  const f=p.fields;
-  const lines=(f.headline||'').split('\n');
-  const fs=lines.length>2?94:115;
-  return `
-<div style="position:absolute;inset:0;background:linear-gradient(178deg,var(--bg) 0%,var(--bg2) 100%)"></div>
-<div style="position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.16em;text-transform:uppercase;margin-bottom:64px;opacity:.7">@911restaurant</div>
-  <div style="font-family:'Fraunces',serif;font-size:${fs}px;font-weight:900;line-height:.88;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
-  <div style="width:46px;height:3px;background:var(--acc);margin:46px 0 30px"></div>
-  ${f.subline?`<div style="font-family:'DM Sans',sans-serif;font-size:18px;color:var(--inks);line-height:1.55;font-weight:300">${nls(f.subline)}</div>`:''}
-  ${f.caption?`<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--acc);margin-top:26px;letter-spacing:.07em">${f.caption}</div>`:''}
-</div>`;
+/* ── 6. PHOTO-PARTIDA — Foto 58% derecha, texto 42% izquierda ── */
+function tPhotoPartida(p) {
+  var f = p.fields;
+  var fs = hdSz(f.headline, 78, 52);
+  return ''
+    + '<div style="position:absolute;inset:0;background:var(--bg)"></div>'
+    /* Foto zona derecha */
+    + '<div data-pe="1" style="position:absolute;right:0;top:0;bottom:0;width:630px;'
+    +   'background-size:cover;background-position:center;background-color:#8b6240"></div>'
+    /* Degradado transición foto→texto */
+    + '<div style="position:absolute;right:0;top:0;bottom:0;width:650px;'
+    +   'background:linear-gradient(to right,var(--ov) 0%,transparent 44%)"></div>'
+    /* Columna de texto izquierda */
+    + '<div style="position:absolute;left:0;top:0;bottom:0;width:490px;'
+    +   'display:flex;flex-direction:column;justify-content:center;padding:0 70px">'
+    +   '<div style="font-family:\'JetBrains Mono\',monospace;font-size:9px;color:var(--inks);'
+    +     'letter-spacing:.22em;text-transform:uppercase;margin-bottom:28px;opacity:.65">911 Restaurant</div>'
+    +   '<div style="font-family:\'Fraunces\',serif;font-size:' + fs + 'px;font-weight:700;'
+    +     'line-height:.89;color:var(--ink);letter-spacing:-.03em">' + nl(f.headline) + '</div>'
+    +   '<div style="width:34px;height:2px;background:var(--acc);margin:26px 0 18px"></div>'
+    +   '<div style="font-family:\'DM Sans\',sans-serif;font-size:14px;color:var(--inks);'
+    +     'line-height:1.62;font-weight:300;font-style:italic">' + nls(f.subline) + '</div>'
+    +   '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--inks);'
+    +     'margin-top:22px;letter-spacing:.07em;opacity:.62">' + (f.caption||'') + '</div>'
+    + '</div>'
+    + handle();
 }
 
-function tStoryOverlay(p){
-  const f=p.fields;
-  return `
-<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#3a2a1a"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.36) 40%,rgba(0,0,0,.04) 68%)"></div>
-<div style="position:absolute;left:72px;right:72px;bottom:150px">
-  <div style="font-family:'Fraunces',serif;font-size:84px;font-weight:700;line-height:.88;color:#f4f1ea;letter-spacing:-.025em">${nl(f.headline)}</div>
-  <div style="width:34px;height:2px;background:var(--acc);margin:26px 0 20px"></div>
-  ${f.subline?`<div style="font-family:'DM Sans',sans-serif;font-size:17px;color:rgba(244,241,234,.68);line-height:1.5;font-weight:300">${nls(f.subline)}</div>`:''}
-</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:rgba(244,241,234,.45);position:absolute;bottom:58px;right:64px">@911restaurant</div>`;
+/* ── 7. PHOTO-CROP — Crop cerrado, tipografía discreta en esquina ── */
+function tPhotoCrop(p) {
+  var f = p.fields;
+  var fs = hdSz(f.headline, 70, 48);
+  return ''
+    /* Foto ocupa todo el canvas */
+    + '<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#5c3a18"></div>'
+    /* Vignette sutil arriba y oscurecimiento fuerte abajo */
+    + '<div style="position:absolute;inset:0;background:linear-gradient(to bottom,'
+    +   'rgba(0,0,0,.16) 0%,transparent 28%,transparent 50%,rgba(0,0,0,.82) 100%)"></div>'
+    /* Texto zona inferior-izquierda */
+    + '<div style="position:absolute;left:60px;bottom:106px;right:200px">'
+    +   '<div style="font-family:\'Fraunces\',serif;font-size:' + fs + 'px;font-weight:700;'
+    +     'line-height:.9;color:#f4f1ea;letter-spacing:-.02em">' + nl(f.headline) + '</div>'
+    +   '<div style="height:2px;width:28px;background:#c9222a;margin:16px 0"></div>'
+    +   '<div style="font-family:\'DM Sans\',sans-serif;font-size:14px;'
+    +     'color:rgba(244,241,234,.66);line-height:1.58;font-weight:300">' + nls(f.subline) + '</div>'
+    + '</div>'
+    /* Caption en esquina inferior-derecha */
+    + '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;'
+    +   'color:rgba(244,241,234,.38);position:absolute;bottom:106px;right:58px;'
+    +   'text-align:right;letter-spacing:.06em">' + (f.caption||'') + '</div>'
+    + (f.cta ? '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;'
+    +   'color:#c9222a;position:absolute;bottom:58px;left:60px;letter-spacing:.05em">' + f.cta + '</div>' : '')
+    + handle('rgba(244,241,234,.38)');
 }
 
-function tStoryPartida(p){
-  const f=p.fields;
-  return `
-<div style="position:absolute;inset:0;background:var(--bg)"></div>
-<div data-pe="1" style="position:absolute;top:0;left:0;right:0;height:55%;background-size:cover;background-position:center;background-color:#8b6240"></div>
-<div style="position:absolute;top:calc(55% - 100px);left:0;right:0;height:140px;background:linear-gradient(to bottom,transparent,var(--ov))"></div>
-<div style="position:absolute;left:72px;right:72px;top:58%;bottom:100px;display:flex;flex-direction:column">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px;opacity:.7">911 Restaurant</div>
-  <div style="font-family:'Fraunces',serif;font-size:84px;font-weight:700;line-height:.9;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
-  <div style="width:32px;height:2px;background:var(--acc);margin:24px 0 18px"></div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:16px;color:var(--inks);line-height:1.55;font-weight:300">${nls(f.subline)}</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc);margin-top:16px;letter-spacing:.06em">${f.caption||''}</div>
-</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--inks);position:absolute;bottom:54px;right:64px">@911restaurant</div>`;
+/* ── 8. STORY-DESIGN — Story design-only vertical ── */
+function tStoryDesign(p) {
+  var f = p.fields;
+  var lines = (f.headline||'').split('\n');
+  var fs = lines.length > 2 ? 90 : 114;
+  return ''
+    + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)"></div>'
+    /* Barra roja vertical izquierda arriba */
+    + '<div style="position:absolute;left:80px;top:210px;width:2px;height:72px;background:var(--acc)"></div>'
+    /* Zona de contenido centrada verticalmente */
+    + '<div style="position:absolute;left:90px;right:80px;top:220px;bottom:200px;'
+    +   'display:flex;flex-direction:column;justify-content:center">'
+    +   '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--inks);'
+    +     'letter-spacing:.22em;text-transform:uppercase;margin-bottom:54px;opacity:.6">@911restaurant</div>'
+    +   '<div style="font-family:\'Fraunces\',serif;font-size:' + fs + 'px;font-weight:900;'
+    +     'line-height:.87;color:var(--ink);letter-spacing:-.03em">' + nl(f.headline) + '</div>'
+    +   '<div style="width:46px;height:3px;background:var(--acc);margin:46px 0 28px"></div>'
+    +   (f.subline ? '<div style="font-family:\'DM Sans\',sans-serif;font-size:18px;'
+    +     'color:var(--inks);line-height:1.58;font-weight:300">' + nls(f.subline) + '</div>' : '')
+    +   (f.caption ? '<div style="font-family:\'JetBrains Mono\',monospace;font-size:13px;'
+    +     'color:var(--acc);margin-top:30px;letter-spacing:.08em">' + f.caption + '</div>' : '')
+    + '</div>';
 }
 
-function tStoryCta(p){
-  const f=p.fields;
-  return `
-<div style="position:absolute;inset:0;background:linear-gradient(172deg,var(--bg) 0%,var(--bg2) 100%)"></div>
-<div style="position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:160px;font-weight:500;color:var(--acc);opacity:.09;line-height:1">911</div>
-<div style="position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.16em;text-transform:uppercase;margin-bottom:52px;opacity:.6">911 Restaurant · Andorra</div>
-  <div style="font-family:'Fraunces',serif;font-size:106px;font-weight:900;line-height:.88;color:var(--ink);letter-spacing:-.035em">${nl(f.headline)}</div>
-  <div style="width:44px;height:3px;background:var(--acc);margin:42px 0 28px"></div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--ink);letter-spacing:.05em;line-height:1.7">${nls(f.subline)}</div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:15px;color:var(--inks);margin-top:12px">${f.caption||''}</div>
-  ${f.cta?`<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--acc);margin-top:20px;letter-spacing:.04em">${f.cta}</div>`:''}
-</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--inks);position:absolute;bottom:62px;right:64px">@911restaurant</div>`;
+/* ── 9. STORY-OVERLAY — Story foto a sangre con overlay ── */
+function tStoryOverlay(p) {
+  var f = p.fields;
+  var fs = hdSz(f.headline, 86, 60);
+  return ''
+    + '<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#3a2a1a"></div>'
+    + '<div style="position:absolute;inset:0;background:linear-gradient(to top,'
+    +   'rgba(0,0,0,.96) 0%,rgba(0,0,0,.48) 40%,rgba(0,0,0,.06) 68%)"></div>'
+    + '<div style="position:absolute;left:72px;right:72px;bottom:190px">'
+    +   '<div style="font-family:\'Fraunces\',serif;font-size:' + fs + 'px;font-weight:700;'
+    +     'line-height:.87;color:#f4f1ea;letter-spacing:-.025em">' + nl(f.headline) + '</div>'
+    +   '<div style="width:36px;height:2px;background:#c9222a;margin:26px 0 20px"></div>'
+    +   (f.subline ? '<div style="font-family:\'DM Sans\',sans-serif;font-size:18px;'
+    +     'color:rgba(244,241,234,.68);line-height:1.5;font-weight:300">' + nls(f.subline) + '</div>' : '')
+    + '</div>'
+    + '<div style="font-family:\'JetBrains Mono\',monospace;font-size:13px;'
+    +   'color:rgba(244,241,234,.4);position:absolute;bottom:72px;right:64px;letter-spacing:.05em">@911restaurant</div>';
 }
 
-const TPLS = {
+/* ── 10. STORY-PARTIDA — Foto top 52%, texto bottom 48% ── */
+function tStoryPartida(p) {
+  var f = p.fields;
+  var fs = hdSz(f.headline, 88, 60);
+  return ''
+    + '<div style="position:absolute;inset:0;background:var(--bg)"></div>'
+    /* Foto zona superior */
+    + '<div data-pe="1" style="position:absolute;top:0;left:0;right:0;height:52%;'
+    +   'background-size:cover;background-position:center;background-color:#8b6240"></div>'
+    /* Fade de foto a fondo */
+    + '<div style="position:absolute;top:calc(52% - 130px);left:0;right:0;height:170px;'
+    +   'background:linear-gradient(to bottom,transparent,var(--ov))"></div>'
+    /* Texto zona inferior */
+    + '<div style="position:absolute;left:72px;right:72px;top:56%;bottom:110px;'
+    +   'display:flex;flex-direction:column">'
+    +   '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--inks);'
+    +     'letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px;opacity:.65">911 Restaurant</div>'
+    +   '<div style="font-family:\'Fraunces\',serif;font-size:' + fs + 'px;font-weight:700;'
+    +     'line-height:.89;color:var(--ink);letter-spacing:-.03em">' + nl(f.headline) + '</div>'
+    +   '<div style="width:32px;height:2px;background:var(--acc);margin:26px 0 18px"></div>'
+    +   '<div style="font-family:\'DM Sans\',sans-serif;font-size:17px;color:var(--inks);'
+    +     'line-height:1.58;font-weight:300">' + nls(f.subline) + '</div>'
+    +   '<div style="font-family:\'JetBrains Mono\',monospace;font-size:12px;color:var(--acc);'
+    +     'margin-top:18px;letter-spacing:.08em">' + (f.caption||'') + '</div>'
+    + '</div>'
+    + '<div style="font-family:\'JetBrains Mono\',monospace;font-size:13px;color:var(--inks);'
+    +   'position:absolute;bottom:62px;right:64px;opacity:.48;letter-spacing:.05em">@911restaurant</div>';
+}
+
+/* ── 11. STORY-CTA — Story reserva con watermark de dígito ── */
+function tStoryCta(p) {
+  var f = p.fields;
+  var fs = hdSz(f.headline, 108, 72);
+  return ''
+    + '<div style="position:absolute;inset:0;background:linear-gradient(175deg,var(--bg) 0%,var(--bg2) 100%)"></div>'
+    /* Dígito "9" como watermark decorativo */
+    + '<div style="position:absolute;right:-70px;top:680px;font-family:\'Fraunces\',serif;'
+    +   'font-size:520px;font-weight:900;color:var(--ink);opacity:.04;line-height:1;'
+    +   'letter-spacing:-.06em;user-select:none;pointer-events:none">9</div>'
+    /* Contenido */
+    + '<div style="position:absolute;left:80px;right:80px;top:0;bottom:0;'
+    +   'display:flex;flex-direction:column;justify-content:center">'
+    +   '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--inks);'
+    +     'letter-spacing:.22em;text-transform:uppercase;margin-bottom:54px;opacity:.6">911 Restaurant · Andorra</div>'
+    +   '<div style="font-family:\'Fraunces\',serif;font-size:' + fs + 'px;font-weight:900;'
+    +     'line-height:.87;color:var(--ink);letter-spacing:-.035em">' + nl(f.headline) + '</div>'
+    +   '<div style="width:46px;height:3px;background:var(--acc);margin:44px 0 28px"></div>'
+    +   '<div style="font-family:\'JetBrains Mono\',monospace;font-size:16px;color:var(--ink);'
+    +     'letter-spacing:.07em;line-height:1.85">' + nls(f.subline) + '</div>'
+    +   '<div style="font-family:\'DM Sans\',sans-serif;font-size:15px;color:var(--inks);margin-top:12px">' + (f.caption||'') + '</div>'
+    +   (f.cta ? '<div style="font-family:\'JetBrains Mono\',monospace;font-size:15px;'
+    +     'color:var(--acc);margin-top:22px;letter-spacing:.06em">' + f.cta + '</div>' : '')
+    + '</div>';
+}
+
+/* Mapa de templates */
+var TPLS = {
   'design-cover'    : tDesignCover,
   'design-editorial': tDesignEditorial,
   'design-cta'      : tDesignCta,
@@ -488,128 +663,129 @@ const TPLS = {
   'story-cta'       : tStoryCta,
 };
 
-/* ═══════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
    RENDER CORE
-   ═══════════════════════════════════════════════════════ */
-function renderHTML(piece){
-  const st=gs(piece.id);
-  const fn=TPLS[piece.tpl];
-  if(!fn) return `<div style="padding:20px;color:red">Template ${piece.tpl} no encontrado</div>`;
-  return fn({...piece, fields:st.fields, pal:st.pal, photo:st.photo});
+   ═══════════════════════════════════════════════════════════════ */
+function renderHTML(piece) {
+  var st = gs(piece.id);
+  var fn = TPLS[piece.tpl];
+  if (!fn) return '<div style="padding:20px;color:red">Template "' + piece.tpl + '" no encontrado</div>';
+  return fn(Object.assign({}, piece, { fields: st.fields, pal: st.pal, photo: st.photo }));
 }
 
-function applyPhotos(el, photoId){
-  el.querySelectorAll('[data-pe]').forEach(e=>{
-    if(photoId && PHOTOS[photoId]){
-      e.style.backgroundImage=`url('${PHOTOS[photoId]}')`;
-    } else {
-      e.style.backgroundImage='';
-    }
+/* Aplica background-image via JS (no inline attr) para evitar rotura del parser con URIs largas */
+function applyPhotos(el, photoId) {
+  el.querySelectorAll('[data-pe]').forEach(function(e) {
+    e.style.backgroundImage = (photoId && PHOTOS[photoId]) ? 'url(\'' + PHOTOS[photoId] + '\')' : '';
   });
 }
 
-function makeCanvasDiv(piece, scale){
-  const st=gs(piece.id);
-  const div=document.createElement('div');
-  div.className=`pc pal-${st.pal}`;
-  div.style.cssText=`width:${piece.w}px;height:${piece.h}px;${PAL[st.pal]}`;
-  div.style.transformOrigin='top left';
-  if(scale && scale!==1) div.style.transform=`scale(${scale})`;
-  div.innerHTML=renderHTML(piece);
+/* Crea un div escalado listo para insertar en el DOM */
+function makeCanvasDiv(piece, scale) {
+  var st = gs(piece.id);
+  var div = document.createElement('div');
+  div.className = 'pc pal-' + st.pal;
+  div.style.cssText = 'width:' + piece.w + 'px;height:' + piece.h + 'px;' + PAL[st.pal];
+  div.style.transformOrigin = 'top left';
+  if (scale && scale !== 1) div.style.transform = 'scale(' + scale + ')';
+  div.innerHTML = renderHTML(piece);
   applyPhotos(div, st.photo);
   return div;
 }
 
-/* ═══════════════════════════════════════════════════════
-   GRID
-   ═══════════════════════════════════════════════════════ */
-const TW=196;
+/* ═══════════════════════════════════════════════════════════════
+   GRID DE MINIATURAS
+   ═══════════════════════════════════════════════════════════════ */
+var TW = 188; /* anchura de miniatura en px */
 
-function buildGrid(){
-  const area=document.getElementById('gridArea');
-  area.innerHTML='';
+function buildGrid() {
+  var area = document.getElementById('gridArea');
+  area.innerHTML = '';
 
-  // Nota sobre fotos
-  const nota=document.createElement('div');
-  nota.className='nota';
-  nota.textContent='No se encontraron fotos en la carpeta del proyecto. Se muestran placeholders de color. Usa el selector "Foto" en el panel lateral para asignar tus imágenes reales (carga el HTML en tu navegador, abre cada pieza y cambia la foto).';
+  /* Aviso fotos */
+  var nota = document.createElement('div');
+  nota.className = 'nota';
+  nota.textContent = 'No hay fotos reales en el proyecto. Se muestran placeholders de color. '
+    + 'Para sustituirlas: abre una pieza en el panel → selector "Foto" → usa las 10 miniaturas '
+    + 'o carga tu propia imagen como data URI en window.PHOTOS del script.';
   area.appendChild(nota);
 
-  GROUP_ORDER.forEach(grpId=>{
-    const pieces=PIECES.filter(p=>p.grp===grpId);
-    if(!pieces.length) return;
-    const grpMeta=GROUPS[grpId];
+  GROUP_ORDER.forEach(function(grpId) {
+    var pieces = PIECES.filter(function(p){ return p.grp === grpId; });
+    if (!pieces.length) return;
 
-    const lbl=document.createElement('div');
-    lbl.className='grp-lbl';
-    lbl.innerHTML=`${grpMeta.label} <span class="grp-cnt">(${pieces.length} piezas)</span>`;
+    var lbl = document.createElement('div');
+    lbl.className = 'grp-lbl';
+    lbl.innerHTML = GROUPS[grpId].label + ' <span class="grp-cnt">(' + pieces.length + ' piezas)</span>';
     area.appendChild(lbl);
 
-    const grid=document.createElement('div');
-    grid.className='grid';
+    var grid = document.createElement('div');
+    grid.className = 'grid';
 
-    pieces.forEach(piece=>{
-      const scale=TW/piece.w;
-      const th=Math.round(piece.h*scale);
+    pieces.forEach(function(piece) {
+      var scale = TW / piece.w;
+      var th = Math.round(piece.h * scale);
 
-      const wrap=document.createElement('div');
-      wrap.className='tw';
-      wrap.dataset.id=piece.id;
-      wrap.onclick=()=>openPanel(piece.id);
+      var wrap = document.createElement('div');
+      wrap.className = 'tw';
+      wrap.dataset.id = piece.id;
+      wrap.onclick = function(){ openPanel(piece.id); };
 
-      const frame=document.createElement('div');
-      frame.className='tf';
-      frame.id=`tf-${piece.id}`;
-      frame.style.cssText=`width:${TW}px;height:${th}px`;
+      var frame = document.createElement('div');
+      frame.className = 'tf';
+      frame.id = 'tf-' + piece.id;
+      frame.style.cssText = 'width:' + TW + 'px;height:' + th + 'px';
 
-      const cv=makeCanvasDiv(piece,scale);
-      cv.id=`tc-${piece.id}`;
-
+      var cv = makeCanvasDiv(piece, scale);
+      cv.id = 'tc-' + piece.id;
       frame.appendChild(cv);
 
-      const lbl2=document.createElement('div');
-      lbl2.className='tl';
-      lbl2.innerHTML=`<span class="tn">${String(piece.num).padStart(2,'0')}</span>${piece.fields.headline.split('\n')[0]}`;
+      var label = document.createElement('div');
+      label.className = 'tl';
+      label.innerHTML = '<span class="tn">' + String(piece.num).padStart(2,'0') + '</span>'
+        + piece.fields.headline.split('\n')[0];
 
       wrap.appendChild(frame);
-      wrap.appendChild(lbl2);
+      wrap.appendChild(label);
       grid.appendChild(wrap);
     });
+
     area.appendChild(grid);
   });
 }
 
-function refreshAll(){
-  PIECES.forEach(piece=>{
-    const cv=document.getElementById(`tc-${piece.id}`);
-    if(!cv) return;
-    const st=gs(piece.id);
-    cv.className=`pc pal-${st.pal}`;
-    cv.style.cssText=`width:${piece.w}px;height:${piece.h}px;${PAL[st.pal]}`;
-    const scale=TW/piece.w;
-    cv.style.transformOrigin='top left';
-    cv.style.transform=`scale(${scale})`;
-    cv.innerHTML=renderHTML(piece);
+function refreshAll() {
+  PIECES.forEach(function(piece) {
+    var cv = document.getElementById('tc-' + piece.id);
+    if (!cv) return;
+    var st = gs(piece.id);
+    var scale = TW / piece.w;
+    cv.className = 'pc pal-' + st.pal;
+    cv.style.cssText = 'width:' + piece.w + 'px;height:' + piece.h + 'px;' + PAL[st.pal];
+    cv.style.transformOrigin = 'top left';
+    cv.style.transform = 'scale(' + scale + ')';
+    cv.innerHTML = renderHTML(piece);
     applyPhotos(cv, st.photo);
   });
-  if(activeId) renderPreview();
-  setStatus('OK','ok');
+  if (activeId) renderPreview();
+  setStatus('OK', 'ok');
 }
 
-/* ═══════════════════════════════════════════════════════
-   PANEL
-   ═══════════════════════════════════════════════════════ */
-let activeId=null;
+/* ═══════════════════════════════════════════════════════════════
+   PANEL LATERAL
+   ═══════════════════════════════════════════════════════════════ */
+var activeId = null;
 
-function openPanel(id){
-  activeId=id;
-  const piece=PIECES.find(p=>p.id===id);
+function openPanel(id) {
+  activeId = id;
+  var piece = PIECES.find(function(p){ return p.id === id; });
 
-  document.querySelectorAll('.tw').forEach(w=>w.classList.remove('active'));
-  const w=document.querySelector(`.tw[data-id="${id}"]`);
-  if(w) w.classList.add('active');
+  document.querySelectorAll('.tw').forEach(function(w){ w.classList.remove('active'); });
+  var w = document.querySelector('.tw[data-id="' + id + '"]');
+  if (w) w.classList.add('active');
 
-  document.getElementById('phTitle').textContent=`${String(piece.num).padStart(2,'0')} · ${piece.fields.headline.split('\n')[0]}`;
+  document.getElementById('phTitle').textContent =
+    String(piece.num).padStart(2,'0') + ' · ' + piece.fields.headline.split('\n')[0];
   document.getElementById('panel').classList.remove('closed');
 
   buildFields(piece);
@@ -618,237 +794,250 @@ function openPanel(id){
   renderPreview();
 }
 
-function closePanel(){
-  activeId=null;
+function closePanel() {
+  activeId = null;
   document.getElementById('panel').classList.add('closed');
-  document.querySelectorAll('.tw').forEach(w=>w.classList.remove('active'));
+  document.querySelectorAll('.tw').forEach(function(w){ w.classList.remove('active'); });
 }
 
-function renderPreview(){
-  if(!activeId) return;
-  const piece=PIECES.find(p=>p.id===activeId);
-  const st=gs(activeId);
+/* Preview en panel — aspect-ratio vía padding-bottom + transform:scale */
+function renderPreview() {
+  if (!activeId) return;
+  var piece = PIECES.find(function(p){ return p.id === activeId; });
+  var st = gs(activeId);
 
-  const wrap=document.getElementById('pvWrap');
-  const inner=document.getElementById('pvInner');
+  var wrap = document.getElementById('pvWrap');
+  var inner = document.getElementById('pvInner');
 
-  const ratio=piece.h/piece.w;
-  wrap.style.paddingBottom=(ratio*100)+'%';
+  /* Fija la altura del wrapper mediante padding-bottom (truco aspect-ratio) */
+  wrap.style.paddingBottom = (piece.h / piece.w * 100) + '%';
 
-  inner.className=`pv-inner pc pal-${st.pal}`;
-  inner.style.cssText=`width:${piece.w}px;height:${piece.h}px;${PAL[st.pal]}`;
-  inner.innerHTML=renderHTML(piece);
+  inner.className = 'pv-inner pc pal-' + st.pal;
+  inner.style.cssText = 'width:' + piece.w + 'px;height:' + piece.h + 'px;' + PAL[st.pal];
+  inner.innerHTML = renderHTML(piece);
   applyPhotos(inner, st.photo);
 
-  const pw=wrap.clientWidth||330;
-  const sc=pw/piece.w;
-  inner.style.transform=`scale(${sc})`;
+  /* Escala para que quepa exactamente dentro del wrapper */
+  var pw = wrap.clientWidth || 348;
+  inner.style.transform = 'scale(' + (pw / piece.w) + ')';
 }
 
-function liveUpdate(){
-  if(!activeId) return;
-  const piece=PIECES.find(p=>p.id===activeId);
-  const st=gs(activeId);
+/* Actualización en vivo: preview + miniatura del grid */
+function liveUpdate() {
+  if (!activeId) return;
+  var piece = PIECES.find(function(p){ return p.id === activeId; });
+  var st = gs(activeId);
 
-  // preview
-  const inner=document.getElementById('pvInner');
-  if(inner){
-    inner.className=`pv-inner pc pal-${st.pal}`;
-    inner.style.cssText=`width:${piece.w}px;height:${piece.h}px;${PAL[st.pal]}`;
-    inner.innerHTML=renderHTML(piece);
+  /* Preview */
+  var inner = document.getElementById('pvInner');
+  if (inner) {
+    inner.className = 'pv-inner pc pal-' + st.pal;
+    inner.style.cssText = 'width:' + piece.w + 'px;height:' + piece.h + 'px;' + PAL[st.pal];
+    inner.innerHTML = renderHTML(piece);
     applyPhotos(inner, st.photo);
-    const pw=document.getElementById('pvWrap').clientWidth||330;
-    inner.style.transform=`scale(${pw/piece.w})`;
+    var pw = document.getElementById('pvWrap').clientWidth || 348;
+    inner.style.transform = 'scale(' + (pw / piece.w) + ')';
   }
 
-  // thumb
-  const cv=document.getElementById(`tc-${piece.id}`);
-  if(cv){
-    cv.className=`pc pal-${st.pal}`;
-    cv.style.cssText=`width:${piece.w}px;height:${piece.h}px;${PAL[st.pal]}`;
-    cv.style.transformOrigin='top left';
-    cv.style.transform=`scale(${TW/piece.w})`;
-    cv.innerHTML=renderHTML(piece);
+  /* Miniatura del grid */
+  var cv = document.getElementById('tc-' + piece.id);
+  if (cv) {
+    cv.className = 'pc pal-' + st.pal;
+    cv.style.cssText = 'width:' + piece.w + 'px;height:' + piece.h + 'px;' + PAL[st.pal];
+    cv.style.transformOrigin = 'top left';
+    cv.style.transform = 'scale(' + (TW / piece.w) + ')';
+    cv.innerHTML = renderHTML(piece);
     applyPhotos(cv, st.photo);
   }
 
   updateStats();
 }
 
-/* fields */
-function buildFields(piece){
-  const st=gs(piece.id);
-  const container=document.getElementById('pFields');
-  container.innerHTML='';
-  const defs=[
-    {k:'headline', label:'Titular',       type:'textarea'},
-    {k:'subline',  label:'Subtítulo',     type:'textarea'},
-    {k:'caption',  label:'Caption / pie', type:'input'},
-    {k:'cta',      label:'CTA / web',     type:'input'},
+/* ── Campos de texto editables ── */
+function buildFields(piece) {
+  var st = gs(piece.id);
+  var container = document.getElementById('pFields');
+  container.innerHTML = '';
+  var defs = [
+    { k:'headline', label:'Titular',       type:'textarea' },
+    { k:'subline',  label:'Subtítulo',     type:'textarea' },
+    { k:'caption',  label:'Caption / pie', type:'input'    },
+    { k:'cta',      label:'CTA / web',     type:'input'    },
   ];
-  defs.forEach(({k,label,type})=>{
-    if(!(k in piece.fields)) return;
-    const g=document.createElement('div');
-    g.className='fg';
-    const l=document.createElement('label');
-    l.className='fl'; l.textContent=label;
-    const inp=document.createElement(type==='textarea'?'textarea':'input');
-    inp.className=type==='textarea'?'fta':'fi';
-    inp.value=st.fields[k]||'';
-    inp.oninput=e=>{ st.fields[k]=e.target.value; liveUpdate(); };
+  defs.forEach(function(d) {
+    if (!(d.k in piece.fields)) return;
+    var g = document.createElement('div'); g.className = 'fg';
+    var l = document.createElement('label'); l.className = 'fl'; l.textContent = d.label;
+    var inp = document.createElement(d.type === 'textarea' ? 'textarea' : 'input');
+    inp.className = d.type === 'textarea' ? 'fta' : 'fi';
+    inp.value = st.fields[d.k] || '';
+    inp.oninput = (function(k){ return function(e){ st.fields[k] = e.target.value; liveUpdate(); }; })(d.k);
     g.appendChild(l); g.appendChild(inp);
     container.appendChild(g);
   });
 }
 
-/* palette */
-function buildPaletteUI(piece){
-  const st=gs(piece.id);
-  document.querySelectorAll('.pb').forEach(b=>{
-    b.classList.toggle('active', b.dataset.pal===st.pal);
+/* ── Selector de paleta ── */
+function buildPaletteUI(piece) {
+  var st = gs(piece.id);
+  document.querySelectorAll('.pb').forEach(function(b){
+    b.classList.toggle('active', b.dataset.pal === st.pal);
   });
 }
 
-function setPalette(name){
-  if(!activeId) return;
-  gs(activeId).pal=name;
-  document.querySelectorAll('.pb').forEach(b=>b.classList.toggle('active',b.dataset.pal===name));
+function setPalette(name) {
+  if (!activeId) return;
+  gs(activeId).pal = name;
+  document.querySelectorAll('.pb').forEach(function(b){ b.classList.toggle('active', b.dataset.pal === name); });
   liveUpdate();
 }
 
-/* photos */
-function buildPhotoUI(piece){
-  const st=gs(piece.id);
-  const grid=document.getElementById('ptGrid');
-  grid.innerHTML='';
+/* ── Selector de foto ── */
+function buildPhotoUI(piece) {
+  var st = gs(piece.id);
+  var grid = document.getElementById('ptGrid');
+  grid.innerHTML = '';
 
-  const none=document.createElement('div');
-  none.className='ptb ptb-none'+(st.photo===null?' active':'');
-  none.textContent='Sin foto';
-  none.onclick=()=>swapPhoto(null);
+  /* Opción "Sin foto" */
+  var none = document.createElement('div');
+  none.className = 'ptb ptb-none' + (st.photo === null ? ' active' : '');
+  none.textContent = 'Sin foto';
+  none.onclick = function(){ swapPhoto(null); };
   grid.appendChild(none);
 
-  Object.keys(PHOTOS).forEach(pid=>{
-    const t=document.createElement('div');
-    t.className='ptb'+(st.photo===pid?' active':'');
-    t.title=pid;
-    t.style.backgroundColor='#1e1a14';
-    t.onclick=()=>swapPhoto(pid);
-    setTimeout(()=>{ t.style.backgroundImage=`url('${PHOTOS[pid]}')`; },0);
+  /* Una miniatura por foto */
+  Object.keys(PHOTOS).forEach(function(pid) {
+    var t = document.createElement('div');
+    t.className = 'ptb' + (st.photo === pid ? ' active' : '');
+    t.title = pid;
+    t.style.backgroundColor = '#2a2018'; /* fallback visible mientras carga */
+    t.onclick = (function(p){ return function(){ swapPhoto(p); }; })(pid);
+    /* backgroundImage vía JS, fuera del atributo HTML, para no romper el parser con URIs largas */
+    setTimeout((function(el, p){ return function(){ el.style.backgroundImage = 'url(\'' + PHOTOS[p] + '\')'; }; })(t, pid), 0);
     grid.appendChild(t);
   });
 }
 
-function swapPhoto(pid){
-  if(!activeId) return;
-  gs(activeId).photo=pid;
-  document.querySelectorAll('.ptb').forEach(t=>t.classList.remove('active'));
-  if(pid===null){
+function swapPhoto(pid) {
+  if (!activeId) return;
+  gs(activeId).photo = pid;
+  document.querySelectorAll('.ptb').forEach(function(t){ t.classList.remove('active'); });
+  if (pid === null) {
     document.querySelector('.ptb-none').classList.add('active');
   } else {
-    const idx=Object.keys(PHOTOS).indexOf(pid);
-    const thumbs=document.querySelectorAll('.ptb:not(.ptb-none)');
-    if(thumbs[idx]) thumbs[idx].classList.add('active');
+    var idx = Object.keys(PHOTOS).indexOf(pid);
+    var thumbs = document.querySelectorAll('.ptb:not(.ptb-none)');
+    if (thumbs[idx]) thumbs[idx].classList.add('active');
   }
   liveUpdate();
 }
 
-/* ═══════════════════════════════════════════════════════
-   EXPORT — PNG INDIVIDUAL
-   ═══════════════════════════════════════════════════════ */
-function exportPiece(id){
-  const pid=id||activeId;
-  if(!pid) return;
-  const piece=PIECES.find(p=>p.id===pid);
-  if(!piece) return;
-  setStatus('Renderizando…','work');
-
-  renderToPNG(piece).then(blob=>{
-    saveAs(blob, piece.fn+'.png');
-    setStatus('PNG descargado · OK','ok');
-  }).catch(e=>{
+/* ═══════════════════════════════════════════════════════════════
+   EXPORT — PNG individual
+   Mueve el nodo a offscreen, elimina transform, captura con h2c
+   ═══════════════════════════════════════════════════════════════ */
+function exportPiece(id) {
+  var pid = id || activeId;
+  if (!pid) return;
+  var piece = PIECES.find(function(p){ return p.id === pid; });
+  if (!piece) return;
+  setStatus('Renderizando…', 'work');
+  renderToPNG(piece).then(function(blob) {
+    saveAs(blob, piece.fn + '.png');
+    setStatus('PNG descargado · OK', 'ok');
+  }).catch(function(e) {
     console.error(e);
-    setStatus('Error al exportar','err');
+    setStatus('Error al exportar', 'err');
   });
 }
 
-function renderToPNG(piece){
-  return new Promise((resolve,reject)=>{
-    const st=gs(piece.id);
-    const off=document.createElement('div');
-    off.style.cssText=`position:fixed;left:-${piece.w+100}px;top:0;width:${piece.w}px;height:${piece.h}px;overflow:visible;pointer-events:none;z-index:-999`;
+function renderToPNG(piece) {
+  return new Promise(function(resolve, reject) {
+    var st = gs(piece.id);
+
+    /* Contenedor offscreen fuera del viewport */
+    var off = document.createElement('div');
+    off.style.cssText = 'position:fixed;left:-' + (piece.w + 300) + 'px;top:0;'
+      + 'width:' + piece.w + 'px;height:' + piece.h + 'px;overflow:hidden;'
+      + 'pointer-events:none;z-index:-9999';
     document.body.appendChild(off);
 
-    const cv=document.createElement('div');
-    cv.className=`pc pal-${st.pal}`;
-    cv.style.cssText=`width:${piece.w}px;height:${piece.h}px;position:relative;overflow:hidden;${PAL[st.pal]}`;
-    cv.innerHTML=renderHTML(piece);
+    var cv = document.createElement('div');
+    cv.className = 'pc pal-' + st.pal;
+    /* Sin transform — dimensiones nativas */
+    cv.style.cssText = 'width:' + piece.w + 'px;height:' + piece.h + 'px;'
+      + 'position:relative;overflow:hidden;' + PAL[st.pal];
+    cv.innerHTML = renderHTML(piece);
     off.appendChild(cv);
     applyPhotos(cv, st.photo);
 
-    setTimeout(()=>{
-      html2canvas(cv,{
-        width:piece.w, height:piece.h,
-        scale:1, useCORS:true,
-        backgroundColor:null, logging:false,
-      }).then(canvas=>{
-        canvas.toBlob(blob=>{ document.body.removeChild(off); resolve(blob); },'image/png');
-      }).catch(e=>{ document.body.removeChild(off); reject(e); });
-    }, 350);
+    /* Espera suficiente para que fondos y fuentes se pinten */
+    setTimeout(function() {
+      html2canvas(cv, {
+        width: piece.w, height: piece.h,
+        scale: 1, useCORS: true,
+        backgroundColor: null, logging: false,
+      }).then(function(canvas) {
+        canvas.toBlob(function(blob) {
+          document.body.removeChild(off);
+          resolve(blob);
+        }, 'image/png');
+      }).catch(function(e) {
+        document.body.removeChild(off);
+        reject(e);
+      });
+    }, 380);
   });
 }
 
-/* ═══════════════════════════════════════════════════════
-   EXPORT — ZIP COMPLETO
-   ═══════════════════════════════════════════════════════ */
-async function downloadAll(){
-  setStatus('Preparando ZIP…','work');
-  const zip=new JSZip();
-  for(let i=0;i<PIECES.length;i++){
-    const p=PIECES[i];
-    setStatus(`Renderizando ${i+1}/${PIECES.length}: ${p.fields.headline.split('\n')[0]}…`,'work');
-    try{
-      const blob=await renderToPNG(p);
-      zip.folder(GROUPS[p.grp].folder).file(p.fn+'.png', blob);
-    } catch(e){
-      console.error(`Error en ${p.id}:`,e);
+/* ═══════════════════════════════════════════════════════════════
+   EXPORT — ZIP con todas las piezas
+   ═══════════════════════════════════════════════════════════════ */
+async function downloadAll() {
+  setStatus('Preparando ZIP…', 'work');
+  var zip = new JSZip();
+  for (var i = 0; i < PIECES.length; i++) {
+    var p = PIECES[i];
+    setStatus('Renderizando ' + (i + 1) + '/' + PIECES.length + ': ' + p.fields.headline.split('\n')[0] + '…', 'work');
+    try {
+      var blob = await renderToPNG(p);
+      zip.folder(GROUPS[p.grp].folder).file(p.fn + '.png', blob);
+    } catch(e) {
+      console.error('Error en ' + p.id + ':', e);
     }
-    await new Promise(r=>setTimeout(r,80));
+    await new Promise(function(r){ setTimeout(r, 80); });
   }
-  setStatus('Generando ZIP…','work');
-  const zblob=await zip.generateAsync({type:'blob'});
-  saveAs(zblob,'911-semana-01.zip');
-  setStatus('ZIP descargado · OK','ok');
+  setStatus('Generando ZIP…', 'work');
+  var zblob = await zip.generateAsync({ type:'blob' });
+  saveAs(zblob, '911-semana-01.zip');
+  setStatus('ZIP descargado · OK', 'ok');
 }
 
-/* ═══════════════════════════════════════════════════════
-   STATS
-   ═══════════════════════════════════════════════════════ */
-function updateStats(){
-  const withPhoto=PIECES.filter(p=>gs(p.id).photo!==null).length;
-  const uniq=new Set(PIECES.map(p=>gs(p.id).photo).filter(Boolean));
-  document.getElementById('stFoto').textContent=withPhoto;
-  document.getElementById('stDes').textContent=PIECES.length-withPhoto;
-  document.getElementById('stUniq').textContent=uniq.size;
+/* ═══════════════════════════════════════════════════════════════
+   STATS + INIT
+   ═══════════════════════════════════════════════════════════════ */
+function updateStats() {
+  var withPhoto = PIECES.filter(function(p){ return gs(p.id).photo !== null; }).length;
+  var uniq = new Set(PIECES.map(function(p){ return gs(p.id).photo; }).filter(Boolean));
+  document.getElementById('stFoto').textContent = withPhoto;
+  document.getElementById('stDes').textContent = PIECES.length - withPhoto;
+  document.getElementById('stUniq').textContent = uniq.size;
 }
 
-function setStatus(msg,type){
-  const el=document.getElementById('stMsg');
-  el.textContent=msg;
-  el.className='ss'+(type?' '+type:'');
+function setStatus(msg, type) {
+  var el = document.getElementById('stMsg');
+  el.textContent = msg;
+  el.className = 'ss' + (type ? ' ' + type : '');
 }
 
-/* ═══════════════════════════════════════════════════════
-   INIT
-   ═══════════════════════════════════════════════════════ */
-function init(){
-  PIECES.forEach(p=>gs(p.id));
+function init() {
+  PIECES.forEach(function(p){ gs(p.id); }); /* inicializa STATE */
   buildGrid();
   updateStats();
-  setStatus('Listo','ok');
+  setStatus('Listo', 'ok');
 }
 
-document.fonts.ready.then(init).catch(()=>init());
+document.fonts.ready.then(init).catch(function(){ init(); });
 </script>
 </body>
 </html>
