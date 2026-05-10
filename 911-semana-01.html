@@ -10,99 +10,133 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<!-- ═══════════════════════════════════════════════════
+     FOTOS IMPORTADAS  — este bloque se reescribe al
+     pulsar "Guardar HTML con fotos". Inicialmente vacío.
+     ═══════════════════════════════════════════════════ -->
+<script id="photosData">
+window.PHOTOS_SAVED = {};
+</script>
+
 <style>
-/* ── RESET ─────────────────────────────────────────── */
+/* ── RESET ─────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:100vh;display:flex;flex-direction:column;overflow:hidden}
 
-/* ── HEADER ─────────────────────────────────────────── */
-.hdr{display:flex;align-items:center;gap:14px;padding:12px 24px;background:#0f0c09;border-bottom:1px solid #252018;flex-shrink:0;z-index:20}
-.hdr-brand{display:flex;align-items:baseline;gap:10px}
-.hdr-name{font-family:'Fraunces',serif;font-size:17px;font-weight:700;letter-spacing:-0.02em}
+/* ── HEADER ─────────────────────────────────────── */
+.hdr{display:flex;align-items:center;gap:12px;padding:11px 22px;background:#0f0c09;border-bottom:1px solid #252018;flex-shrink:0;z-index:20}
+.hdr-brand{display:flex;align-items:baseline;gap:9px}
+.hdr-name{font-family:'Fraunces',serif;font-size:17px;font-weight:700;letter-spacing:-.02em}
 .hdr-red{color:#c9222a}
 .hdr-tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:#5a5450;letter-spacing:.1em}
-.hdr-acts{display:flex;gap:8px;margin-left:auto}
-.btn{padding:7px 15px;border:1px solid #2a2318;border-radius:3px;background:#181410;color:#b0a89e;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s}
+.hdr-acts{display:flex;gap:7px;margin-left:auto;align-items:center}
+.btn{padding:6px 14px;border:1px solid #2a2318;border-radius:3px;background:#181410;color:#b0a89e;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap}
 .btn:hover{background:#252018;color:#f0ece4;border-color:#3a3020}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn-pri{background:#c9222a;color:#fff;border-color:#c9222a}
-.btn-pri:hover{background:#a81c22;border-color:#a81c22}
+.btn-pri:hover:not(:disabled){background:#a81c22;border-color:#a81c22}
+.btn-save{background:#1e2a1a;color:#7ab870;border-color:#2a3a22}
+.btn-save:hover{background:#253020;color:#9ad890;border-color:#3a5030}
 
-/* ── LAYOUT ─────────────────────────────────────────── */
+/* badge fotos importadas */
+.foto-badge{font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 8px;border-radius:2px;border:1px solid #3a2e10;background:#1e1808;color:#9a8840;white-space:nowrap}
+
+/* ── LAYOUT ──────────────────────────────────────── */
 .layout{display:flex;flex:1;overflow:hidden}
 
-/* ── GRID ───────────────────────────────────────────── */
-.grid-area{flex:1;overflow-y:auto;padding:20px 24px;scrollbar-width:thin;scrollbar-color:#252018 transparent}
-.grp-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:#5a5450;letter-spacing:.13em;text-transform:uppercase;margin:22px 0 11px;padding-bottom:7px;border-bottom:1px solid #1e1a14;display:flex;align-items:center;gap:8px}
-.grp-lbl:first-child{margin-top:0}
+/* ── GRID ────────────────────────────────────────── */
+.grid-area{flex:1;overflow-y:auto;padding:18px 22px;scrollbar-width:thin;scrollbar-color:#252018 transparent}
+
+/* onboarding banner */
+.onboard{background:#151210;border:1px solid #2a2010;border-radius:4px;padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.onboard.done{display:none}
+.onboard-text{font-family:'DM Sans',sans-serif;font-size:12px;color:#8a7858;line-height:1.5;flex:1}
+.onboard-text strong{color:#c4a840;font-weight:500}
+.onboard-btn{flex-shrink:0;padding:6px 13px;background:#252018;border:1px solid #3a3018;border-radius:3px;color:#c4a840;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;white-space:nowrap}
+.onboard-btn:hover{background:#2e2818}
+
+.grp-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:#5a5450;letter-spacing:.13em;text-transform:uppercase;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid #1e1a14;display:flex;align-items:center;gap:8px}
+.grp-lbl:first-of-type{margin-top:0}
 .grp-cnt{color:#302a22}
-.grid{display:flex;flex-wrap:wrap;gap:13px}
+.grid{display:flex;flex-wrap:wrap;gap:12px}
 .tw{cursor:pointer;position:relative;transition:transform .15s}
 .tw:hover{transform:translateY(-2px)}
 .tw.active .tf{box-shadow:0 0 0 2px #c9222a}
 .tf{background:#1e1a14;border-radius:3px;overflow:hidden;position:relative}
-.tl{font-family:'DM Sans',sans-serif;font-size:10px;color:#5a5450;margin-top:6px;text-align:center;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* foto-missing badge en miniaturas */
+.tf-badge{position:absolute;bottom:4px;left:4px;font-family:'JetBrains Mono',monospace;font-size:8px;background:rgba(0,0,0,.65);color:#c49a3a;padding:2px 5px;border-radius:2px;pointer-events:none;line-height:1.3}
+
+.tl{font-family:'DM Sans',sans-serif;font-size:10px;color:#5a5450;margin-top:5px;text-align:center;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tn{font-family:'JetBrains Mono',monospace;font-size:9px;color:#302a22;margin-right:4px}
 
-/* ── PANEL ───────────────────────────────────────────── */
-.panel{width:370px;flex-shrink:0;background:#0f0c09;border-left:1px solid #1e1a14;display:flex;flex-direction:column;overflow-y:auto;transition:width .2s;scrollbar-width:thin;scrollbar-color:#1e1a14 transparent}
+/* ── PANEL ───────────────────────────────────────── */
+.panel{width:374px;flex-shrink:0;background:#0f0c09;border-left:1px solid #1e1a14;display:flex;flex-direction:column;overflow-y:auto;transition:width .2s;scrollbar-width:thin;scrollbar-color:#1e1a14 transparent}
 .panel.closed{width:0;overflow:hidden}
-.ph{padding:14px 18px 10px;border-bottom:1px solid #1e1a14;flex-shrink:0;display:flex;align-items:center;gap:10px}
-.ph-title{font-family:'Fraunces',serif;font-size:14px;font-weight:400;color:#f0ece4;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ph-close{background:none;border:none;color:#5a5450;cursor:pointer;font-size:17px;line-height:1;padding:4px;flex-shrink:0}
+.ph{padding:13px 17px 10px;border-bottom:1px solid #1e1a14;flex-shrink:0;display:flex;align-items:center;gap:9px}
+.ph-title{font-family:'Fraunces',serif;font-size:13px;font-weight:400;color:#f0ece4;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-close{background:none;border:none;color:#5a5450;cursor:pointer;font-size:16px;line-height:1;padding:4px;flex-shrink:0}
 .ph-close:hover{color:#f0ece4}
 
 /* preview */
-.pv-area{padding:18px;border-bottom:1px solid #1e1a14;flex-shrink:0}
+.pv-area{padding:16px;border-bottom:1px solid #1e1a14;flex-shrink:0}
 .pv-wrap{position:relative;width:100%;background:#0a0806;border-radius:3px;overflow:hidden}
 .pv-inner{position:absolute;top:0;left:0;transform-origin:top left}
 
 /* fields */
-.pf{padding:14px 18px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #1e1a14}
+.pf{padding:13px 17px;display:flex;flex-direction:column;gap:11px;border-bottom:1px solid #1e1a14}
 .fg{display:flex;flex-direction:column;gap:5px}
 .fl{font-family:'JetBrains Mono',monospace;font-size:9px;color:#5a5450;letter-spacing:.1em;text-transform:uppercase}
 .fi,.fta{width:100%;background:#181410;border:1px solid #1e1a14;border-radius:2px;color:#f0ece4;font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 9px;resize:vertical;outline:none;transition:border-color .15s}
 .fi:focus,.fta:focus{border-color:#c9222a}
-.fta{min-height:58px;line-height:1.45}
+.fta{min-height:54px;line-height:1.45}
 
-/* paletas */
-.pp{padding:14px 18px;border-bottom:1px solid #1e1a14}
-.pal-opts{display:flex;gap:8px;margin-top:9px}
-.pb{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:7px 10px;border-radius:3px;border:1px solid #1e1a14;flex:1;transition:border-color .15s}
+/* paleta */
+.pp{padding:13px 17px;border-bottom:1px solid #1e1a14}
+.pal-opts{display:flex;gap:7px;margin-top:8px}
+.pb{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:7px 9px;border-radius:3px;border:1px solid #1e1a14;flex:1;transition:border-color .15s}
 .pb:hover{border-color:#3a3020}
 .pb.active{border-color:#c9222a}
-.psw{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.08)}
+.psw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.07)}
 .pn{font-family:'JetBrains Mono',monospace;font-size:8px;color:#5a5450;letter-spacing:.05em}
 
-/* fotos */
-.pph{padding:14px 18px;border-bottom:1px solid #1e1a14}
-.ptg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
-.ptb{aspect-ratio:1;border-radius:2px;cursor:pointer;border:2px solid transparent;background-size:cover;background-position:center;background-color:#1e1a14;transition:border-color .15s}
+/* selector de fotos */
+.pph{padding:13px 17px;border-bottom:1px solid #1e1a14}
+.pph-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.pph-hint{font-family:'DM Sans',sans-serif;font-size:10px;color:#4a4038;margin-top:7px;line-height:1.45}
+.pph-hint a{color:#8a7040;cursor:pointer;text-decoration:underline}
+
+.ptg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ptb{position:relative;aspect-ratio:1;border-radius:2px;cursor:pointer;border:2px solid transparent;background-size:cover;background-position:center;background-color:#1e1a14;transition:border-color .15s,background-color .2s}
 .ptb:hover{border-color:#3a3020}
+.ptb:hover .ptb-imp{opacity:1}
 .ptb.active{border-color:#c9222a}
-.ptb-none{display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-size:9px;color:#3a3020;border:1px dashed #1e1a14;background:#181410 !important}
+.ptb-none{display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-size:8px;color:#3a3020;border:1px dashed #1e1a14 !important;background:#181410 !important}
+.ptb-imp{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;border-radius:1px}
+.ptb-imp-ic{font-size:14px;line-height:1;color:#f0ece4}
+.ptb-lbl{position:absolute;bottom:0;left:0;right:0;font-family:'JetBrains Mono',monospace;font-size:7px;color:rgba(255,255,255,.6);background:rgba(0,0,0,.5);padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:0 0 1px 1px}
+/* slot sin foto asignada */
+.ptb-empty{background-color:#161210 !important;border:1px dashed #252018 !important}
+.ptb-empty .ptb-lbl{color:#2a2218;background:none}
 
-/* acciones */
-.pac{padding:14px 18px}
+/* acciones panel */
+.pac{padding:13px 17px;display:flex;flex-direction:column;gap:8px}
 
-/* ── STATUS ─────────────────────────────────────────── */
-.sb{height:34px;background:#0a0806;border-top:1px solid #181410;display:flex;align-items:center;padding:0 24px;gap:20px;flex-shrink:0}
+/* ── STATUS ──────────────────────────────────────── */
+.sb{height:33px;background:#0a0806;border-top:1px solid #181410;display:flex;align-items:center;padding:0 22px;gap:18px;flex-shrink:0}
 .si{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#3a3020}
 .sv{color:#6a6058}
-.ss{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:#5a5450}
-.ss.ok{color:#4a9a5a}
-.ss.err{color:#c9222a}
-.ss.work{color:#c49a3a}
+.ss{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:#5a5450;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ss.ok{color:#4a9a5a}.ss.err{color:#c9222a}.ss.work{color:#c49a3a}.ss.load{color:#8a7040}
 
-/* ── PIEZA BASE ─────────────────────────────────────── */
+/* ── PIEZA BASE ──────────────────────────────────── */
 .pc{position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
 
-/* ── PALETAS (CSS vars) ──────────────────────────────── */
-.pal-cream{--bg:#f4f1ea;--bg2:#e8e0d0;--ink:#0d0d0d;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.11);--ov:#f4f1ea}
-.pal-noir {--bg:#0d0d0d;--bg2:#1a1714;--ink:#f4f1ea;--inks:#9a9390;--acc:#c9222a;--div:rgba(255,255,255,.11);--ov:#0d0d0d}
-.pal-sand {--bg:#e0d5c0;--bg2:#cfc4a8;--ink:#1a1614;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.13);--ov:#e0d5c0}
-
-/* ── NOTA BANNER ────────────────────────────────────── */
-.nota{background:#1e1a10;border:1px solid #3a3010;border-radius:3px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#9a8a40;margin-bottom:18px;line-height:1.55}
+/* ── PALETAS ─────────────────────────────────────── */
+.pal-cream{--bg:#f4f1ea;--bg2:#e8e0d0;--ink:#0d0d0d;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.10);--ov:#f4f1ea}
+.pal-noir {--bg:#0d0d0d;--bg2:#1a1714;--ink:#f4f1ea;--inks:#9a9390;--acc:#c9222a;--div:rgba(255,255,255,.10);--ov:#0d0d0d}
+.pal-sand {--bg:#e0d5c0;--bg2:#cfc4a8;--ink:#1a1614;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.12);--ov:#e0d5c0}
 </style>
 </head>
 <body>
@@ -113,8 +147,10 @@ body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:10
     <span class="hdr-tag">· semana 01</span>
   </div>
   <div class="hdr-acts">
+    <span class="foto-badge" id="fotoBadge">0 / 5 fotos</span>
     <button class="btn" onclick="refreshAll()">↻ Previsualizaciones</button>
-    <button class="btn btn-pri" onclick="downloadAll()">⬇ Descargar todo</button>
+    <button class="btn btn-save" onclick="saveHTMLWithPhotos()" title="Genera un HTML autocontenido con las fotos embebidas">💾 Guardar HTML</button>
+    <button class="btn btn-pri" id="btnDl" onclick="downloadAll()">⬇ Descargar todo</button>
   </div>
 </header>
 
@@ -127,16 +163,14 @@ body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:10
       <button class="ph-close" onclick="closePanel()">✕</button>
     </div>
     <div class="pv-area">
-      <div class="pv-wrap" id="pvWrap">
-        <div class="pv-inner" id="pvInner"></div>
-      </div>
+      <div class="pv-wrap" id="pvWrap"><div class="pv-inner" id="pvInner"></div></div>
     </div>
     <div class="pf" id="pFields"></div>
     <div class="pp">
       <div class="fl">Paleta</div>
       <div class="pal-opts">
         <div class="pb" data-pal="cream" onclick="setPalette('cream')">
-          <div class="psw" style="background:linear-gradient(135deg,#f4f1ea,#c4bdb8)"></div>
+          <div class="psw" style="background:linear-gradient(135deg,#f4f1ea,#c8c0b0)"></div>
           <span class="pn">Cream</span>
         </div>
         <div class="pb" data-pal="noir" onclick="setPalette('noir')">
@@ -149,9 +183,12 @@ body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:10
         </div>
       </div>
     </div>
-    <div class="pph" id="pPhotos">
-      <div class="fl">Foto</div>
+    <div class="pph">
+      <div class="pph-hdr">
+        <div class="fl">Foto</div>
+      </div>
       <div class="ptg" id="ptGrid"></div>
+      <div class="pph-hint">Clic en cualquier slot → importar foto · <a onclick="importAllPhotos()">Importar todas</a></div>
     </div>
     <div class="pac">
       <button class="btn btn-pri" style="width:100%" onclick="exportPiece()">⬇ Descargar PNG</button>
@@ -169,34 +206,96 @@ body{font-family:'DM Sans',sans-serif;background:#181410;color:#f0ece4;height:10
 
 <script>
 /* ═══════════════════════════════════════════════════════
-   FOTOS — placeholders SVG (reemplazar con base64 reales)
+   SLOTS DE FOTO — 5 reales + 5 opcionales extra
    ═══════════════════════════════════════════════════════ */
-function mkSVG(w,h,c1,c2,c3,lbl){
-  const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="50%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><text x="${w/2}" y="${h/2-14}" font-family="Georgia,serif" font-size="20" fill="rgba(255,255,255,.28)" text-anchor="middle">${lbl}</text><text x="${w/2}" y="${h/2+14}" font-family="Georgia,serif" font-size="13" fill="rgba(255,255,255,.18)" text-anchor="middle">Sustituir por foto real</text></svg>`;
-  try{return'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(s)));}
-  catch(e){return'data:image/svg+xml,'+encodeURIComponent(s);}
-}
-
-window.PHOTOS = {
-  'foto-1' : mkSVG(1080,1080,'#c4a882','#8b6240','#4a3020','Ambiente · Barra'),
-  'foto-2' : mkSVG(1080,1080,'#d4b890','#9b7248','#5c3a18','Bao · Plato'),
-  'foto-3' : mkSVG(1080,1080,'#6a3a2a','#3d1e12','#1a0a06','Tataki · Carne'),
-  'foto-4' : mkSVG(1080,1080,'#c9a84c','#8b6820','#4a3808','Gyoza · Plato'),
-  'foto-5' : mkSVG(1080,1080,'#8b4a2a','#5c2a10','#2a1008','Magret · Bao'),
-  'foto-6' : mkSVG(1080,1080,'#d4a85a','#9b7030','#5a3c10','Gyoza · Alt'),
-  'foto-7' : mkSVG(1080,1920,'#c8a87a','#8b6840','#4a3018','Bao · Vertical'),
-  'foto-8' : mkSVG(1080,1920,'#7a3230','#4a1a18','#1e0808','Tataki · Vertical'),
-  'foto-9' : mkSVG(1080,1080,'#a09488','#6b5c52','#3a2e28','Ambiente · Spare'),
-  'foto-10': mkSVG(1080,1080,'#9a8870','#6b5c48','#3a2e1e','Plato · General'),
+const PHOTO_META = {
+  'foto-1':{ label:'Gyoza roja · carne',    desc:'Gyoza roja · primer plano' },
+  'foto-2':{ label:'Postre matcha',          desc:'Milhojas matcha · crema'   },
+  'foto-3':{ label:'Carta · flat lay',       desc:'Varios platos · cenital'   },
+  'foto-4':{ label:'Pollo teriyaki',         desc:'Pollo teriyaki · patatas'  },
+  'foto-5':{ label:'Gambas · ajillo',        desc:'Gambas · salsa · pinza'    },
+  'foto-6':{ label:'Extra 1',               desc:'Slot libre'               },
+  'foto-7':{ label:'Extra 2',               desc:'Slot libre'               },
+  'foto-8':{ label:'Extra 3',               desc:'Slot libre'               },
+  'foto-9':{ label:'Extra 4',               desc:'Slot libre'               },
+  'foto-10':{ label:'Extra 5',              desc:'Slot libre'               },
 };
 
+/* Placeholders generados con Canvas API */
+function mkPlaceholder(w, h, stops, label) {
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  const gr = ctx.createRadialGradient(w*.38,h*.35,0,w*.5,h*.5,w*.82);
+  stops.forEach(([p,c])=>gr.addColorStop(p,c));
+  ctx.fillStyle = gr; ctx.fillRect(0,0,w,h);
+  const vg = ctx.createRadialGradient(w/2,h/2,w*.25,w/2,h/2,w*.82);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.54)');
+  ctx.fillStyle = vg; ctx.fillRect(0,0,w,h);
+  /* grain */
+  const id = ctx.getImageData(0,0,w,h); const d=id.data;
+  for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*16;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}
+  ctx.putImageData(id,0,0);
+  ctx.fillStyle='rgba(255,255,255,.16)';
+  ctx.font=`${Math.round(w/50)}px Georgia,serif`;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(label, w/2, h/2-w*.022);
+  ctx.font=`${Math.round(w/76)}px Georgia,serif`;
+  ctx.fillStyle='rgba(255,255,255,.09)';
+  ctx.fillText('Importar foto → panel lateral', w/2, h/2+w*.024);
+  return cv.toDataURL('image/jpeg',.80);
+}
+
+const PH_PAL = {
+  'foto-1':[[0,'#8a3828'],[.45,'#4a1e14'],[1,'#180a08']],
+  'foto-2':[[0,'#3a5828'],[.45,'#1e3014'],[1,'#080e08']],
+  'foto-3':[[0,'#c4a870'],[.45,'#7a6438'],[1,'#2c2010']],
+  'foto-4':[[0,'#6a5030'],[.45,'#3a2c18'],[1,'#100c06']],
+  'foto-5':[[0,'#7a4a28'],[.45,'#4a2810'],[1,'#180e04']],
+  'foto-6':[[0,'#504848'],[.45,'#2c2828'],[1,'#100e0e']],
+  'foto-7':[[0,'#485058'],[.45,'#28303a'],[1,'#0e1014']],
+  'foto-8':[[0,'#485840'],[.45,'#283020'],[1,'#0c1008']],
+  'foto-9':[[0,'#584838'],[.45,'#302618'],[1,'#100c06']],
+  'foto-10':[[0,'#403838'],[.45,'#221e1e'],[1,'#0a0808']],
+};
+
+/* window.PHOTOS: base64 data URIs de cada foto */
+window.PHOTOS = {};
+/* Cargar fotos guardadas (si existen del "Guardar HTML") */
+if(window.PHOTOS_SAVED && Object.keys(window.PHOTOS_SAVED).length){
+  window.PHOTOS = {...window.PHOTOS_SAVED};
+}
+/* Rellenar slots vacíos con placeholders */
+Object.keys(PHOTO_META).forEach(k=>{
+  if(!window.PHOTOS[k]){
+    const isV = k==='foto-7'||k==='foto-8';
+    window.PHOTOS[k] = mkPlaceholder(1080, isV?1920:1080, PH_PAL[k], PHOTO_META[k].label);
+  }
+});
+
+/* ── Contador de fotos importadas ──────────────── */
+let importedCount = 0;
+function countImported(){
+  importedCount = Object.keys(window.PHOTOS).filter(k=>window.PHOTOS[k]&&!window.PHOTOS[k].startsWith('data:image/jpeg;base64,/9j/4A') /* no es placeholder */
+    && window.PHOTOS[k].length > 50000 /* fotos reales son grandes */
+  ).length;
+  // Método más fiable: marcar explícitamente los slots importados
+  return importedKeys.size;
+}
+const importedKeys = new Set(
+  Object.keys(window.PHOTOS_SAVED||{}).filter(k=>window.PHOTOS_SAVED[k])
+);
+function refreshBadge(){
+  document.getElementById('fotoBadge').textContent = `${importedKeys.size} / 5 fotos`;
+}
+
 /* ═══════════════════════════════════════════════════════
-   PALETA VARS (para html2canvas — se aplican inline)
+   PALETA VARS (inline para html2canvas)
    ═══════════════════════════════════════════════════════ */
 const PAL = {
-  cream:'--bg:#f4f1ea;--bg2:#e8e0d0;--ink:#0d0d0d;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.11);--ov:#f4f1ea',
-  noir :'--bg:#0d0d0d;--bg2:#1a1714;--ink:#f4f1ea;--inks:#9a9390;--acc:#c9222a;--div:rgba(255,255,255,.11);--ov:#0d0d0d',
-  sand :'--bg:#e0d5c0;--bg2:#cfc4a8;--ink:#1a1614;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.13);--ov:#e0d5c0',
+  cream:'--bg:#f4f1ea;--bg2:#e8e0d0;--ink:#0d0d0d;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.10);--ov:#f4f1ea',
+  noir :'--bg:#0d0d0d;--bg2:#1a1714;--ink:#f4f1ea;--inks:#9a9390;--acc:#c9222a;--div:rgba(255,255,255,.10);--ov:#0d0d0d',
+  sand :'--bg:#e0d5c0;--bg2:#cfc4a8;--ink:#1a1614;--inks:#6b6560;--acc:#c9222a;--div:rgba(0,0,0,.12);--ov:#e0d5c0',
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -211,80 +310,81 @@ const GROUPS = {
 const GROUP_ORDER = ['c-principal','p-individual','c-secundario','stories'];
 
 /* ═══════════════════════════════════════════════════════
-   PIEZAS
+   PIEZAS  (17 total · 10 con foto · 7 design-only)
+   Copy basado en platos visibles en las 5 fotos reales.
    ═══════════════════════════════════════════════════════ */
 const PIECES = [
   /* ── CARRUSEL PRINCIPAL ── */
-  { id:'c1s1', num:1,  grp:'c-principal',  fn:'01_cover-editorial',
-    w:1080, h:1080, tpl:'design-cover',    pal:'cream', photo:null,
-    fields:{ headline:'911.', subline:'Fusión japonesa · mediterránea', caption:'Escaldes-Engordany · Andorra', cta:'' } },
+  { id:'c1s1', num:1, grp:'c-principal', fn:'01_cover-editorial',
+    w:1080, h:1080, tpl:'design-cover', pal:'cream', photo:null,
+    fields:{ headline:'911.', subline:'Fusión japonesa · mediterránea', caption:'Escaldes-Engordany · Andorra', cta:'' }},
 
-  { id:'c1s2', num:2,  grp:'c-principal',  fn:'02_barra-dos-oceanos',
-    w:1080, h:1080, tpl:'photo-overlay',   pal:'noir',  photo:'foto-1',
-    fields:{ headline:'Una barra,\ndos océanos.', subline:'Tokio y el Mediterráneo,\ncompartiendo plato.', caption:'', cta:'' } },
+  { id:'c1s2', num:2, grp:'c-principal', fn:'02_una-mesa-dos-culturas',
+    w:1080, h:1080, tpl:'photo-overlay', pal:'noir', photo:'foto-3',
+    fields:{ headline:'Una mesa.\nDos culturas.', subline:'Cinco platos que cuentan\nla misma historia.', caption:'', cta:'' }},
 
-  { id:'c1s3', num:3,  grp:'c-principal',  fn:'03_el-bao',
-    w:1080, h:1080, tpl:'photo-marco',     pal:'cream', photo:'foto-2',
-    fields:{ headline:'El bao.', subline:'No es un plato.\nEs un gesto.', caption:'Bao · 911 Restaurant', cta:'' } },
+  { id:'c1s3', num:3, grp:'c-principal', fn:'03_la-gyoza',
+    w:1080, h:1080, tpl:'photo-marco', pal:'cream', photo:'foto-1',
+    fields:{ headline:'La gyoza.', subline:'El pliegue que\nlo cambia todo.', caption:'Gyoza roja · relleno de carne', cta:'' }},
 
-  { id:'c1s4', num:4,  grp:'c-principal',  fn:'04_tataki',
-    w:1080, h:1080, tpl:'photo-partida',   pal:'cream', photo:'foto-3',
-    fields:{ headline:'El tataki.', subline:'La carne\ntiene memoria.', caption:'Tataki de ternera · yakiniku chimichurri', cta:'' } },
+  { id:'c1s4', num:4, grp:'c-principal', fn:'04_las-gambas',
+    w:1080, h:1080, tpl:'photo-partida', pal:'cream', photo:'foto-5',
+    fields:{ headline:'Las gambas.', subline:'El Mediterráneo\nen una pinza.', caption:'Gambas · salsa · oriente', cta:'' }},
 
-  { id:'c1s5', num:5,  grp:'c-principal',  fn:'05_cierre-reserva',
-    w:1080, h:1080, tpl:'design-cta',      pal:'cream', photo:null,
-    fields:{ headline:'Reserva\ntu mesa.', subline:'Mar. a sáb. · 13:00–15:30 · 20:00–22:30', caption:'Escaldes-Engordany, Andorra', cta:'911restaurant.es' } },
+  { id:'c1s5', num:5, grp:'c-principal', fn:'05_cierre-reserva',
+    w:1080, h:1080, tpl:'design-cta', pal:'cream', photo:null,
+    fields:{ headline:'Reserva\ntu mesa.', subline:'Mar. a sáb. · 13:00–15:30 · 20:00–22:30', caption:'Escaldes-Engordany, Andorra', cta:'911restaurant.es' }},
 
   /* ── POSTS INDIVIDUALES ── */
-  { id:'p1',   num:6,  grp:'p-individual', fn:'06_gyozas',
-    w:1080, h:1080, tpl:'photo-marco',     pal:'cream', photo:'foto-4',
-    fields:{ headline:'Las gyozas.', subline:'Tres piezas.\nUna decisión imposible.', caption:'Gyoza de gambas · Gyoza de ternera', cta:'' } },
+  { id:'p1', num:6, grp:'p-individual', fn:'06_matcha',
+    w:1080, h:1080, tpl:'photo-marco', pal:'noir', photo:'foto-2',
+    fields:{ headline:'Matcha,\ncrema,\nsilencio.', subline:'El postre que cierra\nel círculo.', caption:'Milhojas de matcha · crema', cta:'' }},
 
-  { id:'p2',   num:7,  grp:'p-individual', fn:'07_escaldes-editorial',
-    w:1080, h:1080, tpl:'design-editorial',pal:'sand',  photo:null,
-    fields:{ headline:'Donde el Japón\nencuentra el\nMediterráneo.', subline:'Cada noche, en Escaldes.', caption:'', cta:'' } },
+  { id:'p2', num:7, grp:'p-individual', fn:'07_editorial',
+    w:1080, h:1080, tpl:'design-editorial', pal:'sand', photo:null,
+    fields:{ headline:'Donde el Japón\nencuentra el\nMediterráneo.', subline:'Cada noche, en Escaldes.', caption:'', cta:'' }},
 
-  { id:'p3',   num:8,  grp:'p-individual', fn:'08_magret-bao',
-    w:1080, h:1080, tpl:'photo-crop',      pal:'cream', photo:'foto-5',
-    fields:{ headline:'Magret,\nhoisin,\nwok.', subline:'Tres palabras.', caption:'Bao de magret · mayonesa japonesa · hoisin', cta:'' } },
+  { id:'p3', num:8, grp:'p-individual', fn:'08_pollo-teriyaki',
+    w:1080, h:1080, tpl:'photo-crop', pal:'noir', photo:'foto-4',
+    fields:{ headline:'Pollo.\nTeriyaki.', subline:'Técnica occidental,\nalma japonesa.', caption:'Pollo teriyaki · patatas crujientes', cta:'' }},
 
   /* ── CARRUSEL SECUNDARIO ── */
-  { id:'c2s1', num:9,  grp:'c-secundario', fn:'09_carta-cover',
-    w:1080, h:1080, tpl:'design-editorial',pal:'noir',  photo:null,
-    fields:{ headline:'La carta.', subline:'¿Por dónde\nempezar?', caption:'Carrusel · Carta 911', cta:'' } },
+  { id:'c2s1', num:9, grp:'c-secundario', fn:'09_carta-cover',
+    w:1080, h:1080, tpl:'design-editorial', pal:'noir', photo:null,
+    fields:{ headline:'La carta.', subline:'¿Por dónde\nempezar?', caption:'Carrusel · Carta 911', cta:'' }},
 
-  { id:'c2s2', num:10, grp:'c-secundario', fn:'10_gyozas-carta',
-    w:1080, h:1080, tpl:'photo-overlay',   pal:'noir',  photo:'foto-6',
-    fields:{ headline:'Empieza\npor el pliegue.', subline:'Gyozas de gambas con tartar,\nde ternera con pimiento dulce.', caption:'', cta:'' } },
+  { id:'c2s2', num:10, grp:'c-secundario', fn:'10_gyoza-overlay',
+    w:1080, h:1080, tpl:'photo-overlay', pal:'noir', photo:'foto-1',
+    fields:{ headline:'Empieza\npor el pliegue.', subline:'La gyoza roja. Una pieza,\nuna decisión.', caption:'', cta:'' }},
 
-  { id:'c2s3', num:11, grp:'c-secundario', fn:'11_pulpo-editorial',
-    w:1080, h:1080, tpl:'design-editorial',pal:'cream', photo:null,
-    fields:{ headline:'Pulpo.\nTeriyaki.', subline:'El mar que\nse reinventa.', caption:'Dumpling de pulpo · carta 911', cta:'' } },
+  { id:'c2s3', num:11, grp:'c-secundario', fn:'11_gambas-partida',
+    w:1080, h:1080, tpl:'photo-partida', pal:'sand', photo:'foto-5',
+    fields:{ headline:'Las gambas.', subline:'Sazón del sur,\npresenta­ción del este.', caption:'Gambas · 911 Restaurant', cta:'' }},
 
   { id:'c2s4', num:12, grp:'c-secundario', fn:'12_cierre-carta',
-    w:1080, h:1080, tpl:'design-cta',      pal:'sand',  photo:null,
-    fields:{ headline:'Martes\na sábado.', subline:'13:00–15:30 · 20:00–22:30', caption:'Escaldes-Engordany, Andorra', cta:'@911restaurant' } },
+    w:1080, h:1080, tpl:'design-cta', pal:'sand', photo:null,
+    fields:{ headline:'Martes\na sábado.', subline:'13:00–15:30 · 20:00–22:30', caption:'Escaldes-Engordany, Andorra', cta:'@911restaurant' }},
 
   /* ── STORIES ── */
-  { id:'st1',  num:13, grp:'stories',      fn:'13_story-hoy',
-    w:1080, h:1920, tpl:'story-design',    pal:'cream', photo:null,
-    fields:{ headline:'Hoy\ncomemos.', subline:'Fusión japonesa · mediterránea\nEscaldes-Engordany', caption:'Martes a sábado · mediodía y noche', cta:'' } },
+  { id:'st1', num:13, grp:'stories', fn:'13_story-hoy',
+    w:1080, h:1920, tpl:'story-design', pal:'cream', photo:null,
+    fields:{ headline:'Hoy\ncomemos.', subline:'Fusión japonesa · mediterránea\nEscaldes-Engordany', caption:'Martes a sábado · mediodía y noche', cta:'' }},
 
-  { id:'st2',  num:14, grp:'stories',      fn:'14_story-bao',
-    w:1080, h:1920, tpl:'story-overlay',   pal:'noir',  photo:'foto-7',
-    fields:{ headline:'El bao\nde hoy.', subline:'Pato pekín · pepino · hoisin.', caption:'', cta:'' } },
+  { id:'st2', num:14, grp:'stories', fn:'14_story-gambas',
+    w:1080, h:1920, tpl:'story-overlay', pal:'noir', photo:'foto-5',
+    fields:{ headline:'Las gambas\nde hoy.', subline:'Ajillo · oriente · Mediterráneo.', caption:'', cta:'' }},
 
-  { id:'st3',  num:15, grp:'stories',      fn:'15_story-emergencia',
-    w:1080, h:1920, tpl:'story-design',    pal:'noir',  photo:null,
-    fields:{ headline:'El número\nde emergencia\nde tu paladar.', subline:'', caption:'Reserva en 911restaurant.es', cta:'' } },
+  { id:'st3', num:15, grp:'stories', fn:'15_story-emergencia',
+    w:1080, h:1920, tpl:'story-design', pal:'noir', photo:null,
+    fields:{ headline:'El número\nde emergencia\nde tu paladar.', subline:'', caption:'Reserva en 911restaurant.es', cta:'' }},
 
-  { id:'st4',  num:16, grp:'stories',      fn:'16_story-tataki',
-    w:1080, h:1920, tpl:'story-partida',   pal:'cream', photo:'foto-8',
-    fields:{ headline:'Tataki.', subline:'Ternera · yakiniku · chimichurri.\nJapón con alma mediterránea.', caption:'Carta 911 · Escaldes', cta:'' } },
+  { id:'st4', num:16, grp:'stories', fn:'16_story-teriyaki',
+    w:1080, h:1920, tpl:'story-partida', pal:'cream', photo:'foto-4',
+    fields:{ headline:'Teriyaki.', subline:'Pollo · salsa · patatas.\nDos culturas en un plato.', caption:'Carta 911 · Escaldes', cta:'' }},
 
-  { id:'st5',  num:17, grp:'stories',      fn:'17_story-cta',
-    w:1080, h:1920, tpl:'story-cta',       pal:'cream', photo:null,
-    fields:{ headline:'Reserva\ntu mesa.', subline:'Martes a sábado\n13:00–15:30 · 20:00–22:30', caption:'Escaldes-Engordany · Andorra', cta:'911restaurant.es' } },
+  { id:'st5', num:17, grp:'stories', fn:'17_story-cta',
+    w:1080, h:1920, tpl:'story-cta', pal:'cream', photo:null,
+    fields:{ headline:'Reserva\ntu mesa.', subline:'Martes a sábado\n13:00–15:30 · 20:00–22:30', caption:'Escaldes-Engordany · Andorra', cta:'911restaurant.es' }},
 ];
 
 /* ═══════════════════════════════════════════════════════
@@ -292,200 +392,158 @@ const PIECES = [
    ═══════════════════════════════════════════════════════ */
 const STATE = {};
 function gs(id){
-  if(!STATE[id]){
-    const p=PIECES.find(x=>x.id===id);
-    STATE[id]={fields:{...p.fields},pal:p.pal,photo:p.photo};
-  }
+  if(!STATE[id]){const p=PIECES.find(x=>x.id===id);STATE[id]={fields:{...p.fields},pal:p.pal,photo:p.photo};}
   return STATE[id];
 }
 
 /* ═══════════════════════════════════════════════════════
+   HELPERS TIPOGRÁFICOS
+   ═══════════════════════════════════════════════════════ */
+const nl  = s => (s||'').split('\n').map(l=>`<span style="display:block">${l||'&nbsp;'}</span>`).join('');
+const nls = s => (s||'').split('\n').join('<br>');
+const sigC  = `<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:38px;right:46px;letter-spacing:.02em">@911restaurant</div>`;
+const sigW  = `<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(244,241,234,.46);position:absolute;bottom:38px;right:46px;letter-spacing:.02em">@911restaurant</div>`;
+const sigSt = `<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--inks);position:absolute;bottom:62px;right:66px;letter-spacing:.02em">@911restaurant</div>`;
+const sigStW= `<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:rgba(244,241,234,.42);position:absolute;bottom:62px;right:66px;letter-spacing:.02em">@911restaurant</div>`;
+
+/* ═══════════════════════════════════════════════════════
    TEMPLATES
    ═══════════════════════════════════════════════════════ */
-function nl(s){ return (s||'').split('\n').map(l=>`<span style="display:block">${l}</span>`).join(''); }
-function nls(s){ return (s||'').split('\n').join('<br>'); }
-
-function tDesignCover(p){
-  const f=p.fields;
-  return `
+function tDesignCover(p){const f=p.fields;return `
 <div style="position:absolute;inset:0;background:var(--bg)"></div>
-<div style="position:absolute;left:64px;top:64px;right:64px;bottom:64px;display:flex;flex-direction:column;justify-content:center">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.16em;text-transform:uppercase;margin-bottom:52px">911 Restaurant</div>
-  <div style="font-family:'Fraunces',serif;font-size:190px;font-weight:900;line-height:.82;letter-spacing:-.04em;color:var(--ink)">
+<div style="position:absolute;left:68px;top:68px;right:68px;bottom:68px;display:flex;flex-direction:column;justify-content:center">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.18em;text-transform:uppercase;margin-bottom:54px">911 Restaurant</div>
+  <div style="font-family:'Fraunces',serif;font-size:196px;font-weight:900;line-height:.8;letter-spacing:-.045em;color:var(--ink)">
     <span>911</span><span style="color:var(--acc)">.</span>
   </div>
-  <div style="margin-top:44px;width:44px;height:2px;background:var(--acc)"></div>
+  <div style="margin-top:50px;width:44px;height:2px;background:var(--acc)"></div>
   <div style="font-family:'DM Sans',sans-serif;font-size:16px;color:var(--inks);margin-top:22px;letter-spacing:.07em;font-weight:300">${f.subline||''}</div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--inks);margin-top:8px;opacity:.6">${f.caption||''}</div>
+  <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--inks);margin-top:8px;opacity:.55">${f.caption||''}</div>
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
-}
+${sigC}`;}
 
-function tDesignEditorial(p){
-  const f=p.fields;
-  const lines=(f.headline||'').split('\n');
-  const fs=lines.length>2?74:90;
-  return `
+function tDesignEditorial(p){const f=p.fields;const lines=(f.headline||'').split('\n');const fs=lines.length>2?70:88;return `
 <div style="position:absolute;inset:0;background:linear-gradient(148deg,var(--bg) 0%,var(--bg2) 100%)"></div>
 <div style="position:absolute;left:72px;top:72px;right:72px;bottom:72px;display:flex;flex-direction:column;justify-content:flex-end">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--inks);letter-spacing:.15em;text-transform:uppercase;margin-bottom:36px;opacity:.7">911 Restaurant · Andorra</div>
-  <div style="font-family:'Fraunces',serif;font-size:${fs}px;font-weight:700;line-height:.93;color:var(--ink);letter-spacing:-.025em">${nl(f.headline)}</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--inks);letter-spacing:.15em;text-transform:uppercase;margin-bottom:36px;opacity:.65">911 Restaurant · Andorra</div>
+  <div style="font-family:'Fraunces',serif;font-size:${fs}px;font-weight:700;line-height:.92;color:var(--ink);letter-spacing:-.025em">${nl(f.headline)}</div>
   <div style="height:1px;background:var(--div);margin:28px 0 18px"></div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:15px;color:var(--inks);font-weight:300;font-style:italic;line-height:1.5">${nls(f.subline)}</div>
-  ${f.caption?`<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);margin-top:12px;letter-spacing:.08em">${f.caption}</div>`:''}
+  <div style="font-family:'DM Sans',sans-serif;font-size:15px;color:var(--inks);font-weight:300;font-style:italic;line-height:1.55">${nls(f.subline)}</div>
+  ${f.caption?`<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);margin-top:13px;letter-spacing:.08em">${f.caption}</div>`:''}
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
-}
+${sigC}`;}
 
-function tDesignCta(p){
-  const f=p.fields;
-  return `
+function tDesignCta(p){const f=p.fields;return `
 <div style="position:absolute;inset:0;background:linear-gradient(162deg,var(--bg) 0%,var(--bg2) 100%)"></div>
 <div style="position:absolute;left:72px;top:72px;right:72px;bottom:72px;display:flex;flex-direction:column">
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--inks);letter-spacing:.16em;text-transform:uppercase;margin-bottom:38px">Reserva · 911 Restaurant</div>
-    <div style="font-family:'Fraunces',serif;font-size:100px;font-weight:900;line-height:.87;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
-    <div style="margin-top:36px;width:38px;height:2px;background:var(--acc)"></div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--inks);letter-spacing:.17em;text-transform:uppercase;margin-bottom:40px">Reserva · 911 Restaurant</div>
+    <div style="font-family:'Fraunces',serif;font-size:102px;font-weight:900;line-height:.86;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
+    <div style="margin-top:38px;width:40px;height:2px;background:var(--acc)"></div>
   </div>
-  <div style="border-top:1px solid var(--div);padding-top:26px">
+  <div style="border-top:1px solid var(--div);padding-top:28px">
     <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink);letter-spacing:.05em">${nls(f.subline)}</div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--inks);margin-top:8px">${f.caption||''}</div>
-    ${f.cta?`<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc);margin-top:12px;letter-spacing:.04em">${f.cta}</div>`:''}
+    <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--inks);margin-top:9px">${f.caption||''}</div>
+    ${f.cta?`<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc);margin-top:13px;letter-spacing:.04em">${f.cta}</div>`:''}
   </div>
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
-}
+${sigC}`;}
 
-function tPhotoOverlay(p){
-  const f=p.fields;
-  const lines=(f.headline||'').split('\n');
-  const fs=lines.length>1?70:84;
-  return `
-<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#3a2a1a"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.42) 44%,rgba(0,0,0,.04) 80%)"></div>
-<div style="position:absolute;left:60px;right:60px;bottom:100px">
-  <div style="font-family:'Fraunces',serif;font-size:${fs}px;font-weight:700;line-height:.92;color:#f4f1ea;letter-spacing:-.025em">${nl(f.headline)}</div>
-  ${f.subline?`<div style="font-family:'DM Sans',sans-serif;font-size:15px;color:rgba(244,241,234,.7);margin-top:18px;font-weight:300;line-height:1.52">${nls(f.subline)}</div>`:''}
+function tPhotoOverlay(p){const f=p.fields;const lines=(f.headline||'').split('\n');const fs=lines.length>1?68:82;return `
+<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#2a1e10"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.38) 44%,rgba(0,0,0,.03) 80%)"></div>
+<div style="position:absolute;left:62px;right:62px;bottom:104px">
+  <div style="font-family:'Fraunces',serif;font-size:${fs}px;font-weight:700;line-height:.91;color:#f4f1ea;letter-spacing:-.025em">${nl(f.headline)}</div>
+  ${f.subline?`<div style="font-family:'DM Sans',sans-serif;font-size:15px;color:rgba(244,241,234,.68);margin-top:20px;font-weight:300;line-height:1.52">${nls(f.subline)}</div>`:''}
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(244,241,234,.48);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
-}
+${sigW}`;}
 
-function tPhotoMarco(p){
-  const f=p.fields;
-  return `
+function tPhotoMarco(p){const f=p.fields;return `
 <div style="position:absolute;inset:0;background:var(--bg)"></div>
-<div style="position:absolute;left:56px;right:56px;top:76px;height:2px;background:var(--acc)"></div>
-<div data-pe="1" style="position:absolute;left:56px;right:56px;top:88px;height:608px;background-size:cover;background-position:center;background-color:#c4a882"></div>
-<div style="position:absolute;left:56px;right:56px;top:720px;bottom:56px;display:flex;flex-direction:column;padding-top:18px">
-  <div style="font-family:'Fraunces',serif;font-style:italic;font-size:38px;font-weight:400;color:var(--ink);line-height:1.1;letter-spacing:-.01em">${nl(f.headline)}</div>
+<div style="position:absolute;left:58px;right:58px;top:76px;height:2px;background:var(--acc)"></div>
+<div data-pe="1" style="position:absolute;left:58px;right:58px;top:88px;height:606px;background-size:cover;background-position:center;background-color:#2a1e10"></div>
+<div style="position:absolute;left:58px;right:58px;top:718px;bottom:56px;display:flex;flex-direction:column;padding-top:20px">
+  <div style="font-family:'Fraunces',serif;font-style:italic;font-size:38px;font-weight:400;color:var(--ink);line-height:1.08;letter-spacing:-.01em">${nl(f.headline)}</div>
   <div style="font-family:'DM Sans',sans-serif;font-size:14px;color:var(--inks);margin-top:12px;line-height:1.5;font-weight:300">${nls(f.subline)}</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);margin-top:10px;letter-spacing:.06em">${f.caption||''}</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);margin-top:11px;letter-spacing:.06em">${f.caption||''}</div>
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
-}
+${sigC}`;}
 
-function tPhotoPartida(p){
-  const f=p.fields;
-  return `
+function tPhotoPartida(p){const f=p.fields;return `
 <div style="position:absolute;inset:0;background:var(--bg)"></div>
-<div data-pe="1" style="position:absolute;right:0;top:0;bottom:0;width:624px;background-size:cover;background-position:center;background-color:#8b6240"></div>
-<div style="position:absolute;right:0;top:0;bottom:0;width:624px;background:linear-gradient(to right,var(--ov) 0%,transparent 38%)"></div>
-<div style="position:absolute;left:64px;top:64px;width:420px;bottom:64px;display:flex;flex-direction:column;justify-content:center">
+<div data-pe="1" style="position:absolute;right:0;top:0;bottom:0;width:626px;background-size:cover;background-position:center;background-color:#2a1e10"></div>
+<div style="position:absolute;right:0;top:0;bottom:0;width:626px;background:linear-gradient(to right,var(--ov) 0%,transparent 40%)"></div>
+<div style="position:absolute;left:66px;top:66px;width:414px;bottom:66px;display:flex;flex-direction:column;justify-content:center">
   <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--inks);letter-spacing:.14em;text-transform:uppercase;margin-bottom:28px">911 Restaurant</div>
-  <div style="font-family:'Fraunces',serif;font-size:76px;font-weight:700;line-height:.9;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
-  <div style="width:34px;height:2px;background:var(--acc);margin:24px 0"></div>
+  <div style="font-family:'Fraunces',serif;font-size:78px;font-weight:700;line-height:.9;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
+  <div style="width:34px;height:2px;background:var(--acc);margin:25px 0"></div>
   <div style="font-family:'DM Sans',sans-serif;font-size:14px;color:var(--inks);line-height:1.55;font-weight:300;font-style:italic">${nls(f.subline)}</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);margin-top:20px;letter-spacing:.06em;opacity:.7">${f.caption||''}</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);margin-top:22px;letter-spacing:.06em;opacity:.65">${f.caption||''}</div>
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--inks);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
-}
+${sigC}`;}
 
-function tPhotoCrop(p){
-  const f=p.fields;
-  return `
-<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#5c3a18"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.22) 0%,transparent 36%,transparent 52%,rgba(0,0,0,.72) 100%)"></div>
-<div style="position:absolute;left:56px;bottom:90px;right:180px">
-  <div style="font-family:'Fraunces',serif;font-size:64px;font-weight:700;line-height:.91;color:#f4f1ea;letter-spacing:-.02em">${nl(f.headline)}</div>
-  <div style="height:2px;width:30px;background:var(--acc);margin:16px 0"></div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:14px;color:rgba(244,241,234,.7);line-height:1.5">${nls(f.subline)}</div>
+function tPhotoCrop(p){const f=p.fields;return `
+<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#2a1e10"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.18) 0%,transparent 35%,transparent 52%,rgba(0,0,0,.75) 100%)"></div>
+<div style="position:absolute;left:58px;bottom:92px;right:170px">
+  <div style="font-family:'Fraunces',serif;font-size:68px;font-weight:700;line-height:.9;color:#f4f1ea;letter-spacing:-.02em">${nl(f.headline)}</div>
+  <div style="height:2px;width:30px;background:var(--acc);margin:17px 0"></div>
+  <div style="font-family:'DM Sans',sans-serif;font-size:14px;color:rgba(244,241,234,.68);line-height:1.5">${nls(f.subline)}</div>
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(244,241,234,.4);position:absolute;bottom:90px;right:44px;text-align:right">${f.caption||''}</div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(244,241,234,.48);position:absolute;bottom:36px;right:44px">@911restaurant</div>`;
-}
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(244,241,234,.36);position:absolute;bottom:92px;right:46px;text-align:right">${f.caption||''}</div>
+${sigW}`;}
 
-function tStoryDesign(p){
-  const f=p.fields;
-  const lines=(f.headline||'').split('\n');
-  const fs=lines.length>2?94:115;
-  return `
+/* ── STORIES ─────────────────────────────────── */
+function tStoryDesign(p){const f=p.fields;const lines=(f.headline||'').split('\n');const fs=lines.length>2?90:112;return `
 <div style="position:absolute;inset:0;background:linear-gradient(178deg,var(--bg) 0%,var(--bg2) 100%)"></div>
-<div style="position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.16em;text-transform:uppercase;margin-bottom:64px;opacity:.7">@911restaurant</div>
-  <div style="font-family:'Fraunces',serif;font-size:${fs}px;font-weight:900;line-height:.88;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
+<div style="position:absolute;left:82px;right:82px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.17em;text-transform:uppercase;margin-bottom:66px;opacity:.65">@911restaurant</div>
+  <div style="font-family:'Fraunces',serif;font-size:${fs}px;font-weight:900;line-height:.87;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
   <div style="width:46px;height:3px;background:var(--acc);margin:46px 0 30px"></div>
   ${f.subline?`<div style="font-family:'DM Sans',sans-serif;font-size:18px;color:var(--inks);line-height:1.55;font-weight:300">${nls(f.subline)}</div>`:''}
   ${f.caption?`<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--acc);margin-top:26px;letter-spacing:.07em">${f.caption}</div>`:''}
-</div>`;
-}
+</div>`;}
 
-function tStoryOverlay(p){
-  const f=p.fields;
-  return `
-<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#3a2a1a"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.36) 40%,rgba(0,0,0,.04) 68%)"></div>
-<div style="position:absolute;left:72px;right:72px;bottom:150px">
-  <div style="font-family:'Fraunces',serif;font-size:84px;font-weight:700;line-height:.88;color:#f4f1ea;letter-spacing:-.025em">${nl(f.headline)}</div>
-  <div style="width:34px;height:2px;background:var(--acc);margin:26px 0 20px"></div>
-  ${f.subline?`<div style="font-family:'DM Sans',sans-serif;font-size:17px;color:rgba(244,241,234,.68);line-height:1.5;font-weight:300">${nls(f.subline)}</div>`:''}
+function tStoryOverlay(p){const f=p.fields;return `
+<div data-pe="1" style="position:absolute;inset:0;background-size:cover;background-position:center;background-color:#2a1e10"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.30) 38%,rgba(0,0,0,.02) 65%)"></div>
+<div style="position:absolute;left:74px;right:74px;bottom:152px">
+  <div style="font-family:'Fraunces',serif;font-size:88px;font-weight:700;line-height:.87;color:#f4f1ea;letter-spacing:-.025em">${nl(f.headline)}</div>
+  <div style="width:36px;height:2px;background:var(--acc);margin:28px 0 22px"></div>
+  ${f.subline?`<div style="font-family:'DM Sans',sans-serif;font-size:17px;color:rgba(244,241,234,.66);line-height:1.5;font-weight:300">${nls(f.subline)}</div>`:''}
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:rgba(244,241,234,.45);position:absolute;bottom:58px;right:64px">@911restaurant</div>`;
-}
+${sigStW}`;}
 
-function tStoryPartida(p){
-  const f=p.fields;
-  return `
+function tStoryPartida(p){const f=p.fields;return `
 <div style="position:absolute;inset:0;background:var(--bg)"></div>
-<div data-pe="1" style="position:absolute;top:0;left:0;right:0;height:55%;background-size:cover;background-position:center;background-color:#8b6240"></div>
-<div style="position:absolute;top:calc(55% - 100px);left:0;right:0;height:140px;background:linear-gradient(to bottom,transparent,var(--ov))"></div>
-<div style="position:absolute;left:72px;right:72px;top:58%;bottom:100px;display:flex;flex-direction:column">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px;opacity:.7">911 Restaurant</div>
-  <div style="font-family:'Fraunces',serif;font-size:84px;font-weight:700;line-height:.9;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
-  <div style="width:32px;height:2px;background:var(--acc);margin:24px 0 18px"></div>
+<div data-pe="1" style="position:absolute;top:0;left:0;right:0;height:54%;background-size:cover;background-position:center;background-color:#2a1e10"></div>
+<div style="position:absolute;top:calc(54% - 110px);left:0;right:0;height:150px;background:linear-gradient(to bottom,transparent,var(--ov))"></div>
+<div style="position:absolute;left:74px;right:74px;top:57%;bottom:100px;display:flex;flex-direction:column">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px;opacity:.65">911 Restaurant</div>
+  <div style="font-family:'Fraunces',serif;font-size:88px;font-weight:700;line-height:.88;color:var(--ink);letter-spacing:-.03em">${nl(f.headline)}</div>
+  <div style="width:34px;height:2px;background:var(--acc);margin:26px 0 20px"></div>
   <div style="font-family:'DM Sans',sans-serif;font-size:16px;color:var(--inks);line-height:1.55;font-weight:300">${nls(f.subline)}</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc);margin-top:16px;letter-spacing:.06em">${f.caption||''}</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc);margin-top:18px;letter-spacing:.06em">${f.caption||''}</div>
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--inks);position:absolute;bottom:54px;right:64px">@911restaurant</div>`;
-}
+${sigSt}`;}
 
-function tStoryCta(p){
-  const f=p.fields;
-  return `
+function tStoryCta(p){const f=p.fields;return `
 <div style="position:absolute;inset:0;background:linear-gradient(172deg,var(--bg) 0%,var(--bg2) 100%)"></div>
-<div style="position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:160px;font-weight:500;color:var(--acc);opacity:.09;line-height:1">911</div>
-<div style="position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.16em;text-transform:uppercase;margin-bottom:52px;opacity:.6">911 Restaurant · Andorra</div>
-  <div style="font-family:'Fraunces',serif;font-size:106px;font-weight:900;line-height:.88;color:var(--ink);letter-spacing:-.035em">${nl(f.headline)}</div>
-  <div style="width:44px;height:3px;background:var(--acc);margin:42px 0 28px"></div>
+<div style="position:absolute;right:-22px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:172px;font-weight:500;color:var(--acc);opacity:.08;line-height:1;pointer-events:none">911</div>
+<div style="position:absolute;left:82px;right:82px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--inks);letter-spacing:.17em;text-transform:uppercase;margin-bottom:52px;opacity:.55">911 Restaurant · Andorra</div>
+  <div style="font-family:'Fraunces',serif;font-size:110px;font-weight:900;line-height:.87;color:var(--ink);letter-spacing:-.035em">${nl(f.headline)}</div>
+  <div style="width:46px;height:3px;background:var(--acc);margin:44px 0 30px"></div>
   <div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--ink);letter-spacing:.05em;line-height:1.7">${nls(f.subline)}</div>
-  <div style="font-family:'DM Sans',sans-serif;font-size:15px;color:var(--inks);margin-top:12px">${f.caption||''}</div>
-  ${f.cta?`<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--acc);margin-top:20px;letter-spacing:.04em">${f.cta}</div>`:''}
+  <div style="font-family:'DM Sans',sans-serif;font-size:15px;color:var(--inks);margin-top:13px">${f.caption||''}</div>
+  ${f.cta?`<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--acc);margin-top:22px;letter-spacing:.04em">${f.cta}</div>`:''}
 </div>
-<div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--inks);position:absolute;bottom:62px;right:64px">@911restaurant</div>`;
-}
+${sigSt}`;}
 
 const TPLS = {
-  'design-cover'    : tDesignCover,
-  'design-editorial': tDesignEditorial,
-  'design-cta'      : tDesignCta,
-  'photo-overlay'   : tPhotoOverlay,
-  'photo-marco'     : tPhotoMarco,
-  'photo-partida'   : tPhotoPartida,
-  'photo-crop'      : tPhotoCrop,
-  'story-design'    : tStoryDesign,
-  'story-overlay'   : tStoryOverlay,
-  'story-partida'   : tStoryPartida,
-  'story-cta'       : tStoryCta,
+  'design-cover':tDesignCover,'design-editorial':tDesignEditorial,'design-cta':tDesignCta,
+  'photo-overlay':tPhotoOverlay,'photo-marco':tPhotoMarco,'photo-partida':tPhotoPartida,'photo-crop':tPhotoCrop,
+  'story-design':tStoryDesign,'story-overlay':tStoryOverlay,'story-partida':tStoryPartida,'story-cta':tStoryCta,
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -494,27 +552,21 @@ const TPLS = {
 function renderHTML(piece){
   const st=gs(piece.id);
   const fn=TPLS[piece.tpl];
-  if(!fn) return `<div style="padding:20px;color:red">Template ${piece.tpl} no encontrado</div>`;
+  if(!fn) return `<div style="padding:20px;color:red">Template no encontrado: ${piece.tpl}</div>`;
   return fn({...piece, fields:st.fields, pal:st.pal, photo:st.photo});
 }
-
 function applyPhotos(el, photoId){
   el.querySelectorAll('[data-pe]').forEach(e=>{
-    if(photoId && PHOTOS[photoId]){
-      e.style.backgroundImage=`url('${PHOTOS[photoId]}')`;
-    } else {
-      e.style.backgroundImage='';
-    }
+    e.style.backgroundImage = photoId && PHOTOS[photoId] ? `url('${PHOTOS[photoId]}')` : '';
   });
 }
-
 function makeCanvasDiv(piece, scale){
   const st=gs(piece.id);
   const div=document.createElement('div');
   div.className=`pc pal-${st.pal}`;
   div.style.cssText=`width:${piece.w}px;height:${piece.h}px;${PAL[st.pal]}`;
   div.style.transformOrigin='top left';
-  if(scale && scale!==1) div.style.transform=`scale(${scale})`;
+  if(scale&&scale!==1) div.style.transform=`scale(${scale})`;
   div.innerHTML=renderHTML(piece);
   applyPhotos(div, st.photo);
   return div;
@@ -523,56 +575,63 @@ function makeCanvasDiv(piece, scale){
 /* ═══════════════════════════════════════════════════════
    GRID
    ═══════════════════════════════════════════════════════ */
-const TW=196;
+const TW=192;
 
 function buildGrid(){
   const area=document.getElementById('gridArea');
   area.innerHTML='';
 
-  // Nota sobre fotos
-  const nota=document.createElement('div');
-  nota.className='nota';
-  nota.textContent='No se encontraron fotos en la carpeta del proyecto. Se muestran placeholders de color. Usa el selector "Foto" en el panel lateral para asignar tus imágenes reales (carga el HTML en tu navegador, abre cada pieza y cambia la foto).';
-  area.appendChild(nota);
+  /* banner inicial si no hay fotos */
+  if(importedKeys.size < 5){
+    const ob=document.createElement('div');
+    ob.className='onboard';
+    ob.id='onboardBanner';
+    ob.innerHTML=`<div class="onboard-text">
+      <strong>Importa las 5 fotos del restaurante</strong> para completar las piezas con imagen.<br>
+      Abre cualquier miniatura → panel lateral → haz clic en un slot de foto para importarla.
+      Las fotos se empotrará en base64 al pulsar <strong>💾 Guardar HTML</strong>.
+    </div>
+    <div class="onboard-btn" onclick="this.closest('.onboard').style.display='none'">Entendido ✕</div>`;
+    area.appendChild(ob);
+  }
 
   GROUP_ORDER.forEach(grpId=>{
     const pieces=PIECES.filter(p=>p.grp===grpId);
     if(!pieces.length) return;
-    const grpMeta=GROUPS[grpId];
-
     const lbl=document.createElement('div');
     lbl.className='grp-lbl';
-    lbl.innerHTML=`${grpMeta.label} <span class="grp-cnt">(${pieces.length} piezas)</span>`;
+    lbl.innerHTML=`${GROUPS[grpId].label} <span class="grp-cnt">(${pieces.length} piezas)</span>`;
     area.appendChild(lbl);
 
     const grid=document.createElement('div');
     grid.className='grid';
-
     pieces.forEach(piece=>{
       const scale=TW/piece.w;
       const th=Math.round(piece.h*scale);
-
       const wrap=document.createElement('div');
-      wrap.className='tw';
-      wrap.dataset.id=piece.id;
+      wrap.className='tw'; wrap.dataset.id=piece.id;
       wrap.onclick=()=>openPanel(piece.id);
 
       const frame=document.createElement('div');
-      frame.className='tf';
-      frame.id=`tf-${piece.id}`;
+      frame.className='tf'; frame.id=`tf-${piece.id}`;
       frame.style.cssText=`width:${TW}px;height:${th}px`;
 
       const cv=makeCanvasDiv(piece,scale);
       cv.id=`tc-${piece.id}`;
 
+      /* badge "sin foto" si la pieza requiere foto pero no está importada */
+      if(piece.photo && !importedKeys.has(piece.photo)){
+        const badge=document.createElement('div');
+        badge.className='tf-badge';
+        badge.textContent='sin foto';
+        frame.appendChild(badge);
+      }
       frame.appendChild(cv);
 
       const lbl2=document.createElement('div');
       lbl2.className='tl';
       lbl2.innerHTML=`<span class="tn">${String(piece.num).padStart(2,'0')}</span>${piece.fields.headline.split('\n')[0]}`;
-
-      wrap.appendChild(frame);
-      wrap.appendChild(lbl2);
+      wrap.appendChild(frame); wrap.appendChild(lbl2);
       grid.appendChild(wrap);
     });
     area.appendChild(grid);
@@ -586,14 +645,13 @@ function refreshAll(){
     const st=gs(piece.id);
     cv.className=`pc pal-${st.pal}`;
     cv.style.cssText=`width:${piece.w}px;height:${piece.h}px;${PAL[st.pal]}`;
-    const scale=TW/piece.w;
     cv.style.transformOrigin='top left';
-    cv.style.transform=`scale(${scale})`;
+    cv.style.transform=`scale(${TW/piece.w})`;
     cv.innerHTML=renderHTML(piece);
     applyPhotos(cv, st.photo);
   });
   if(activeId) renderPreview();
-  setStatus('OK','ok');
+  setStatus('Previsualizaciones actualizadas · OK','ok');
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -604,64 +662,50 @@ let activeId=null;
 function openPanel(id){
   activeId=id;
   const piece=PIECES.find(p=>p.id===id);
-
   document.querySelectorAll('.tw').forEach(w=>w.classList.remove('active'));
   const w=document.querySelector(`.tw[data-id="${id}"]`);
   if(w) w.classList.add('active');
-
-  document.getElementById('phTitle').textContent=`${String(piece.num).padStart(2,'0')} · ${piece.fields.headline.split('\n')[0]}`;
+  document.getElementById('phTitle').textContent=`${String(piece.num).padStart(2,'0')} · ${piece.fields.headline.replace(/\n/g,' ')}`;
   document.getElementById('panel').classList.remove('closed');
-
   buildFields(piece);
   buildPaletteUI(piece);
   buildPhotoUI(piece);
   renderPreview();
 }
-
 function closePanel(){
   activeId=null;
   document.getElementById('panel').classList.add('closed');
   document.querySelectorAll('.tw').forEach(w=>w.classList.remove('active'));
 }
-
 function renderPreview(){
   if(!activeId) return;
   const piece=PIECES.find(p=>p.id===activeId);
   const st=gs(activeId);
-
   const wrap=document.getElementById('pvWrap');
   const inner=document.getElementById('pvInner');
-
-  const ratio=piece.h/piece.w;
-  wrap.style.paddingBottom=(ratio*100)+'%';
-
+  wrap.style.paddingBottom=((piece.h/piece.w)*100)+'%';
   inner.className=`pv-inner pc pal-${st.pal}`;
   inner.style.cssText=`width:${piece.w}px;height:${piece.h}px;${PAL[st.pal]}`;
   inner.innerHTML=renderHTML(piece);
   applyPhotos(inner, st.photo);
-
-  const pw=wrap.clientWidth||330;
-  const sc=pw/piece.w;
-  inner.style.transform=`scale(${sc})`;
+  requestAnimationFrame(()=>{
+    const pw=wrap.clientWidth||334;
+    inner.style.transform=`scale(${pw/piece.w})`;
+  });
 }
-
 function liveUpdate(){
   if(!activeId) return;
   const piece=PIECES.find(p=>p.id===activeId);
   const st=gs(activeId);
-
-  // preview
   const inner=document.getElementById('pvInner');
   if(inner){
     inner.className=`pv-inner pc pal-${st.pal}`;
     inner.style.cssText=`width:${piece.w}px;height:${piece.h}px;${PAL[st.pal]}`;
     inner.innerHTML=renderHTML(piece);
     applyPhotos(inner, st.photo);
-    const pw=document.getElementById('pvWrap').clientWidth||330;
+    const pw=document.getElementById('pvWrap').clientWidth||334;
     inner.style.transform=`scale(${pw/piece.w})`;
   }
-
-  // thumb
   const cv=document.getElementById(`tc-${piece.id}`);
   if(cv){
     cv.className=`pc pal-${st.pal}`;
@@ -671,44 +715,28 @@ function liveUpdate(){
     cv.innerHTML=renderHTML(piece);
     applyPhotos(cv, st.photo);
   }
-
   updateStats();
 }
 
-/* fields */
 function buildFields(piece){
   const st=gs(piece.id);
-  const container=document.getElementById('pFields');
-  container.innerHTML='';
-  const defs=[
-    {k:'headline', label:'Titular',       type:'textarea'},
-    {k:'subline',  label:'Subtítulo',     type:'textarea'},
-    {k:'caption',  label:'Caption / pie', type:'input'},
-    {k:'cta',      label:'CTA / web',     type:'input'},
-  ];
-  defs.forEach(({k,label,type})=>{
+  const c=document.getElementById('pFields'); c.innerHTML='';
+  [{k:'headline',label:'Titular',type:'textarea'},{k:'subline',label:'Subtítulo',type:'textarea'},
+   {k:'caption',label:'Caption / pie',type:'input'},{k:'cta',label:'CTA / web',type:'input'}
+  ].forEach(({k,label,type})=>{
     if(!(k in piece.fields)) return;
-    const g=document.createElement('div');
-    g.className='fg';
-    const l=document.createElement('label');
-    l.className='fl'; l.textContent=label;
+    const g=document.createElement('div'); g.className='fg';
+    const l=document.createElement('label'); l.className='fl'; l.textContent=label;
     const inp=document.createElement(type==='textarea'?'textarea':'input');
-    inp.className=type==='textarea'?'fta':'fi';
-    inp.value=st.fields[k]||'';
-    inp.oninput=e=>{ st.fields[k]=e.target.value; liveUpdate(); };
-    g.appendChild(l); g.appendChild(inp);
-    container.appendChild(g);
+    inp.className=type==='textarea'?'fta':'fi'; inp.value=st.fields[k]||'';
+    inp.oninput=e=>{st.fields[k]=e.target.value;liveUpdate();};
+    g.appendChild(l); g.appendChild(inp); c.appendChild(g);
   });
 }
-
-/* palette */
 function buildPaletteUI(piece){
   const st=gs(piece.id);
-  document.querySelectorAll('.pb').forEach(b=>{
-    b.classList.toggle('active', b.dataset.pal===st.pal);
-  });
+  document.querySelectorAll('.pb').forEach(b=>b.classList.toggle('active',b.dataset.pal===st.pal));
 }
-
 function setPalette(name){
   if(!activeId) return;
   gs(activeId).pal=name;
@@ -716,25 +744,31 @@ function setPalette(name){
   liveUpdate();
 }
 
-/* photos */
+/* ── Selector + importador de fotos ──────────── */
 function buildPhotoUI(piece){
   const st=gs(piece.id);
   const grid=document.getElementById('ptGrid');
   grid.innerHTML='';
 
+  /* opción sin foto */
   const none=document.createElement('div');
   none.className='ptb ptb-none'+(st.photo===null?' active':'');
-  none.textContent='Sin foto';
-  none.onclick=()=>swapPhoto(null);
+  none.innerHTML='Sin<br>foto'; none.onclick=()=>swapPhoto(null);
   grid.appendChild(none);
 
-  Object.keys(PHOTOS).forEach(pid=>{
+  /* 10 slots */
+  Object.keys(PHOTO_META).forEach(pid=>{
+    const hasPhoto=importedKeys.has(pid);
     const t=document.createElement('div');
-    t.className='ptb'+(st.photo===pid?' active':'');
-    t.title=pid;
+    t.className='ptb'+(st.photo===pid?' active':'')+(hasPhoto?'':' ptb-empty');
+    t.dataset.slot=pid;
+    t.title=PHOTO_META[pid].desc;
     t.style.backgroundColor='#1e1a14';
-    t.onclick=()=>swapPhoto(pid);
-    setTimeout(()=>{ t.style.backgroundImage=`url('${PHOTOS[pid]}')`; },0);
+    /* import overlay */
+    t.innerHTML=`<div class="ptb-imp"><span class="ptb-imp-ic">${hasPhoto?'↺':'+'}</span></div><div class="ptb-lbl">${PHOTO_META[pid].label}</div>`;
+    /* set background via JS */
+    setTimeout(()=>{ if(PHOTOS[pid]) t.style.backgroundImage=`url('${PHOTOS[pid]}')`; },0);
+    t.onclick=()=>{ if(window.event.target.closest('.ptb-imp')){ importPhoto(pid); } else { swapPhoto(pid); } };
     grid.appendChild(t);
   });
 }
@@ -746,83 +780,147 @@ function swapPhoto(pid){
   if(pid===null){
     document.querySelector('.ptb-none').classList.add('active');
   } else {
-    const idx=Object.keys(PHOTOS).indexOf(pid);
-    const thumbs=document.querySelectorAll('.ptb:not(.ptb-none)');
-    if(thumbs[idx]) thumbs[idx].classList.add('active');
+    const t=document.querySelector(`.ptb[data-slot="${pid}"]`);
+    if(t) t.classList.add('active');
   }
   liveUpdate();
 }
 
+/* ── Importar foto desde disco ──────────────── */
+function importPhoto(slotId){
+  const input=document.createElement('input');
+  input.type='file'; input.accept='image/jpeg,image/png,image/webp';
+  input.onchange=e=>{
+    const file=e.target.files[0]; if(!file) return;
+    setStatus(`Importando ${PHOTO_META[slotId].label}…`,'load');
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      window.PHOTOS[slotId]=ev.target.result;
+      importedKeys.add(slotId);
+      /* actualizar slot en selector */
+      const t=document.querySelector(`.ptb[data-slot="${slotId}"]`);
+      if(t){
+        t.style.backgroundImage=`url('${ev.target.result}')`;
+        t.classList.remove('ptb-empty');
+        t.querySelector('.ptb-imp-ic').textContent='↺';
+      }
+      /* refrescar piezas que usan este slot */
+      PIECES.forEach(p=>{
+        const st=gs(p.id);
+        if(st.photo!==slotId) return;
+        const cv=document.getElementById(`tc-${p.id}`);
+        if(cv) applyPhotos(cv, slotId);
+        /* quitar badge sin foto */
+        const tf=document.getElementById(`tf-${p.id}`);
+        if(tf){ const b=tf.querySelector('.tf-badge'); if(b) b.remove(); }
+      });
+      /* refresh preview activo */
+      if(activeId){ const st=gs(activeId); if(st.photo===slotId) liveUpdate(); }
+      refreshBadge(); updateStats();
+      setStatus(`${PHOTO_META[slotId].label} importada · OK`,'ok');
+      /* ocultar banner si ya tenemos todas */
+      if(importedKeys.size>=5){ const ob=document.getElementById('onboardBanner'); if(ob) ob.style.display='none'; }
+    };
+    reader.readAsDataURL(file);
+  };
+  input.click();
+}
+
+function importAllPhotos(){
+  const slots=['foto-1','foto-2','foto-3','foto-4','foto-5'];
+  let idx=0;
+  function next(){ if(idx<slots.length) importPhoto(slots[idx++]); }
+  next();
+}
+
 /* ═══════════════════════════════════════════════════════
-   EXPORT — PNG INDIVIDUAL
+   GUARDAR HTML CON FOTOS EMBEBIDAS
+   Genera un nuevo .html autocontenido con window.PHOTOS_SAVED
+   lleno con las fotos importadas.
+   ═══════════════════════════════════════════════════════ */
+function saveHTMLWithPhotos(){
+  if(importedKeys.size===0){
+    setStatus('Importa al menos una foto antes de guardar','err');
+    return;
+  }
+  setStatus('Generando HTML autocontenido…','work');
+
+  /* clonar solo las fotos que se importaron manualmente */
+  const photosToSave = {};
+  importedKeys.forEach(k=>{ if(window.PHOTOS[k]) photosToSave[k]=window.PHOTOS[k]; });
+
+  /* serializar estado de los campos editados */
+  const stateSave = {};
+  Object.keys(STATE).forEach(k=>{ stateSave[k]={...STATE[k], fields:{...STATE[k].fields}}; });
+
+  const photosScript = `<script id="photosData">\nwindow.PHOTOS_SAVED = ${JSON.stringify(photosToSave)};\n<\/script>`;
+
+  /* leer el HTML actual y reemplazar el bloque photosData */
+  let html = document.documentElement.outerHTML;
+  html = html.replace(/<script id="photosData">[\s\S]*?<\/script>/, photosScript);
+
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  saveAs(blob, '911-semana-01-con-fotos.html');
+  setStatus(`HTML guardado con ${importedKeys.size} foto(s) embebida(s) · OK`, 'ok');
+}
+
+/* ═══════════════════════════════════════════════════════
+   EXPORT PNG INDIVIDUAL
    ═══════════════════════════════════════════════════════ */
 function exportPiece(id){
-  const pid=id||activeId;
-  if(!pid) return;
-  const piece=PIECES.find(p=>p.id===pid);
-  if(!piece) return;
-  setStatus('Renderizando…','work');
-
+  const pid=id||activeId; if(!pid) return;
+  const piece=PIECES.find(p=>p.id===pid); if(!piece) return;
+  setStatus('Renderizando pieza…','work');
   renderToPNG(piece).then(blob=>{
     saveAs(blob, piece.fn+'.png');
     setStatus('PNG descargado · OK','ok');
-  }).catch(e=>{
-    console.error(e);
-    setStatus('Error al exportar','err');
-  });
+  }).catch(e=>{ console.error(e); setStatus('Error al exportar','err'); });
 }
 
 function renderToPNG(piece){
   return new Promise((resolve,reject)=>{
     const st=gs(piece.id);
     const off=document.createElement('div');
-    off.style.cssText=`position:fixed;left:-${piece.w+100}px;top:0;width:${piece.w}px;height:${piece.h}px;overflow:visible;pointer-events:none;z-index:-999`;
+    off.style.cssText=`position:fixed;left:-${piece.w+200}px;top:0;width:${piece.w}px;height:${piece.h}px;overflow:visible;pointer-events:none;z-index:-999`;
     document.body.appendChild(off);
-
     const cv=document.createElement('div');
     cv.className=`pc pal-${st.pal}`;
     cv.style.cssText=`width:${piece.w}px;height:${piece.h}px;position:relative;overflow:hidden;${PAL[st.pal]}`;
     cv.innerHTML=renderHTML(piece);
     off.appendChild(cv);
     applyPhotos(cv, st.photo);
-
     setTimeout(()=>{
-      html2canvas(cv,{
-        width:piece.w, height:piece.h,
-        scale:1, useCORS:true,
-        backgroundColor:null, logging:false,
-      }).then(canvas=>{
-        canvas.toBlob(blob=>{ document.body.removeChild(off); resolve(blob); },'image/png');
-      }).catch(e=>{ document.body.removeChild(off); reject(e); });
-    }, 350);
+      html2canvas(cv,{width:piece.w,height:piece.h,scale:1,useCORS:true,allowTaint:false,backgroundColor:null,logging:false})
+        .then(canvas=>{ canvas.toBlob(blob=>{ document.body.removeChild(off); resolve(blob); },'image/png'); })
+        .catch(e=>{ document.body.removeChild(off); reject(e); });
+    }, 380);
   });
 }
 
 /* ═══════════════════════════════════════════════════════
-   EXPORT — ZIP COMPLETO
+   EXPORT ZIP COMPLETO
    ═══════════════════════════════════════════════════════ */
 async function downloadAll(){
+  const btn=document.getElementById('btnDl');
+  btn.disabled=true;
   setStatus('Preparando ZIP…','work');
   const zip=new JSZip();
   for(let i=0;i<PIECES.length;i++){
     const p=PIECES[i];
     setStatus(`Renderizando ${i+1}/${PIECES.length}: ${p.fields.headline.split('\n')[0]}…`,'work');
-    try{
-      const blob=await renderToPNG(p);
-      zip.folder(GROUPS[p.grp].folder).file(p.fn+'.png', blob);
-    } catch(e){
-      console.error(`Error en ${p.id}:`,e);
-    }
-    await new Promise(r=>setTimeout(r,80));
+    try{ const blob=await renderToPNG(p); zip.folder(GROUPS[p.grp].folder).file(p.fn+'.png',blob); }
+    catch(e){ console.error(`Error ${p.id}:`,e); }
+    await new Promise(r=>setTimeout(r,60));
   }
   setStatus('Generando ZIP…','work');
   const zblob=await zip.generateAsync({type:'blob'});
   saveAs(zblob,'911-semana-01.zip');
-  setStatus('ZIP descargado · OK','ok');
+  btn.disabled=false;
+  setStatus(`ZIP descargado · ${PIECES.length} piezas · OK`,'ok');
 }
 
 /* ═══════════════════════════════════════════════════════
-   STATS
+   STATS + STATUS
    ═══════════════════════════════════════════════════════ */
 function updateStats(){
   const withPhoto=PIECES.filter(p=>gs(p.id).photo!==null).length;
@@ -831,11 +929,9 @@ function updateStats(){
   document.getElementById('stDes').textContent=PIECES.length-withPhoto;
   document.getElementById('stUniq').textContent=uniq.size;
 }
-
 function setStatus(msg,type){
   const el=document.getElementById('stMsg');
-  el.textContent=msg;
-  el.className='ss'+(type?' '+type:'');
+  el.textContent=msg; el.className='ss'+(type?' '+type:'');
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -845,7 +941,9 @@ function init(){
   PIECES.forEach(p=>gs(p.id));
   buildGrid();
   updateStats();
-  setStatus('Listo','ok');
+  refreshBadge();
+  const n=importedKeys.size;
+  setStatus(n>0 ? `${n} foto(s) cargada(s) · Listo` : 'Listo · importa tus fotos en el panel lateral','ok');
 }
 
 document.fonts.ready.then(init).catch(()=>init());
